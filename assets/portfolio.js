@@ -3,7 +3,6 @@
 
   const THEME_KEY = 'site-theme';
   const themeToggle = document.getElementById('theme-toggle');
-  const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   function getStoredTheme() {
     try {
@@ -15,35 +14,31 @@
   }
 
   function applyTheme(theme, instant) {
-    const isDark = theme === 'dark';
+    const isLight = theme === 'light';
     if (instant) document.documentElement.classList.add('theme-switching');
-    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isDark ? '#111613' : '#f4f1e8');
+    if (meta) meta.setAttribute('content', isLight ? '#f4f1e8' : '#060809');
     if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', String(isDark));
-      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-      themeToggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('aria-pressed', String(!isLight));
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+      themeToggle.setAttribute('title', isLight ? 'Switch to dark mode' : 'Switch to light mode');
     }
+    window.dispatchEvent(new Event('theme-changed'));
     if (instant) {
       void document.documentElement.offsetHeight;
       requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching'));
     }
   }
 
-  applyTheme(getStoredTheme() || (themeMedia && themeMedia.matches ? 'dark' : 'light'), false);
+  // Default to the deep-obsidian dark universe unless the user explicitly selected light mode
+  applyTheme(getStoredTheme() || 'dark', false);
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
       try { localStorage.setItem(THEME_KEY, next); } catch {}
       applyTheme(next, true);
-    });
-  }
-
-  if (themeMedia && themeMedia.addEventListener) {
-    themeMedia.addEventListener('change', event => {
-      if (!getStoredTheme()) applyTheme(event.matches ? 'dark' : 'light', true);
     });
   }
 

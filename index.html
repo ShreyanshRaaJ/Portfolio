@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1e8">
+  <meta name="theme-color" content="#060809">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Shreyansh Raj — Aspiring Security Engineer | Cybersecurity, Networking &amp; C++</title>
   <meta name="description" content="Portfolio of Shreyansh Raj, B.Tech Electronics and Communication Engineering student and aspiring Security Engineer focused on cybersecurity, computer networking, C++, Linux, and software development.">
@@ -20,10 +20,11 @@
   <meta name="twitter:description" content="B.Tech ECE student focused on cybersecurity, networking, Linux, and C++ development.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script>(function(){try{var t=localStorage.getItem('site-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#111613':'#f4f1e8');}catch(e){}})();</script>
+  <script>(function(){try{var t=localStorage.getItem('site-theme');t=t==='light'?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f4f1e8':'#060809');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=4">
-  <script defer src="/assets/portfolio.js?v=2"></script>
+  <link rel="stylesheet" href="/assets/portfolio.css?v=5">
+  <script defer src="/assets/portfolio.js?v=3"></script>
+  <script defer src="/assets/universe.js?v=1"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -83,7 +84,7 @@
           <a href="#contact">Contact</a>
         </nav>
         <div class="header-controls">
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
@@ -101,18 +102,39 @@
     </header>
 
     <main>
-      <!-- 1. Hero -->
-      <section id="home" class="width hero" aria-labelledby="hero-name">
-        <div class="hero-inner">
-          <span class="hero-edu">B.Tech – Electronics and Communication Engineering</span>
-          <h1 id="hero-name" class="hero-name">Shreyansh Raj</h1>
-          <p class="hero-role">Aspiring Security Engineer | Cybersecurity | Networking | C++</p>
-          <p class="hero-summary">Engineering student building practical foundations in computer networking, network security, Linux, and C++ software development — studying how traffic moves across real networks and building clean, inspectable tools.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">View Projects <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-secondary" href="https://github.com/ShreyanshRaaJ" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/shreyansh-raj-53aa91435/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="btn btn-secondary" href="#contact">Contact Me</a>
+      <!-- 1. Hero: Interactive Digital Universe -->
+      <section id="home" class="universe-hero" aria-labelledby="hero-name">
+        <canvas id="universe-canvas" class="universe-canvas" aria-hidden="true"></canvas>
+        <div class="universe-scrim" aria-hidden="true"></div>
+
+        <div class="width hero-content">
+          <div class="hero-inner">
+            <span class="hero-edu">B.Tech – Electronics and Communication Engineering</span>
+            <h1 id="hero-name" class="hero-name">Shreyansh Raj</h1>
+            <p class="hero-role">Aspiring Security Engineer | Cybersecurity | Networking | C++</p>
+            <p class="hero-summary">Engineering student building practical foundations in computer networking, network security, Linux, and C++ software development — studying how traffic moves across real networks and building clean, inspectable tools.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">View Projects <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-secondary" href="https://github.com/ShreyanshRaaJ" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/shreyansh-raj-53aa91435/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn btn-secondary" href="#contact">Contact Me</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="universe-bar" aria-label="Generative dot universe controls">
+          <div class="width universe-bar-inner">
+            <div class="universe-modes" role="group" aria-label="Visual formations">
+              <button class="universe-mode-btn is-active" type="button" data-formation="field" aria-pressed="true">01 Dot Field</button>
+              <button class="universe-mode-btn" type="button" data-formation="network" aria-pressed="false">02 Network</button>
+              <button class="universe-mode-btn" type="button" data-formation="geometric" aria-pressed="false">03 Geometry</button>
+              <button class="universe-mode-btn" type="button" data-formation="waves" aria-pressed="false">04 Waves</button>
+              <button class="universe-mode-btn" type="button" data-formation="signal" aria-pressed="false">05 Signal</button>
+            </div>
+            <div class="universe-bar-right">
+              <span id="universe-mode-label" class="universe-hint">01 · Dot Field</span>
+              <button id="universe-explore-toggle" class="universe-explore-btn" type="button" aria-pressed="false">Explore Universe</button>
+            </div>
           </div>
         </div>
       </section>
@@ -127,24 +149,29 @@
               <p>I am pursuing a <strong>B.Tech in Electronics and Communication Engineering</strong> with a focus on becoming a Security Engineer. My learning centers on computer networking, TCP/IP fundamentals, Linux and operating systems, and C/C++ software development.</p>
               <p>To bridge theory and practice, I maintain an isolated local lab on Windows using VMware Workstation Pro and Kali Linux, analyze packet metadata with Wireshark, simulate topologies in Cisco Packet Tracer, and publish hands-on projects on GitHub. I approach security as an engineering learner and builder focused on defensive fundamentals.</p>
             </div>
-            <dl class="about-facts" aria-label="Background summary">
-              <div class="about-fact">
-                <dt>Education</dt>
-                <dd>B.Tech – Electronics and Communication Engineering · Ghaziabad, India</dd>
+            <div class="about-side">
+              <div class="about-visual" aria-hidden="true">
+                <canvas class="about-canvas" data-mini-universe="about-geometry"></canvas>
+                <div class="about-visual-label">
+                  <span>Systems Lattice</span>
+                  <span>ECE · Security · C++</span>
+                </div>
               </div>
-              <div class="about-fact">
-                <dt>Direction</dt>
-                <dd>Aspiring Security Engineer — open to internships &amp; entry-level roles</dd>
-              </div>
-              <div class="about-fact">
-                <dt>Local Practice Lab</dt>
-                <dd>VMware Workstation Pro · Kali Linux · Wireshark · Cisco Packet Tracer</dd>
-              </div>
-              <div class="about-fact">
-                <dt>Active Study</dt>
-                <dd>TCP/IP · Packet Analysis · Linux CLI · C++ Systems Programming</dd>
-              </div>
-            </dl>
+              <dl class="about-facts" aria-label="Background summary">
+                <div class="about-fact">
+                  <dt>Education</dt>
+                  <dd>B.Tech – Electronics and Communication Engineering · Ghaziabad, India</dd>
+                </div>
+                <div class="about-fact">
+                  <dt>Direction</dt>
+                  <dd>Aspiring Security Engineer — open to internships &amp; entry-level roles</dd>
+                </div>
+                <div class="about-fact">
+                  <dt>Local Practice Lab</dt>
+                  <dd>VMware Workstation Pro · Kali Linux · Wireshark · Cisco Packet Tracer</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </section>
@@ -158,6 +185,7 @@
               <h2 id="skills-title" class="section-title">Core Technologies &amp; Tools</h2>
             </div>
           </div>
+          <canvas class="skills-signal-ribbon" data-mini-universe="skills-network" aria-hidden="true"></canvas>
           <div class="skills-grid">
             <div class="skill-group">
               <h3>Programming</h3>
@@ -215,8 +243,18 @@
           <div class="projects-grid">
             <article class="project-card">
               <div class="project-meta">
-                <span class="project-category">Networking &amp; Security</span>
-                <span class="project-status">Academic Deliverable</span>
+                <div class="project-meta-left">
+                  <span class="project-category">Networking &amp; Security</span>
+                  <span class="project-status">Academic Deliverable</span>
+                </div>
+                <svg class="project-motif" viewBox="0 0 44 18" fill="none" aria-hidden="true">
+                  <line x1="4" y1="9" x2="40" y2="9" stroke="currentColor" stroke-width="0.7" opacity="0.45"/>
+                  <circle cx="6" cy="9" r="1.5" fill="currentColor" opacity="0.6"/>
+                  <circle cx="16" cy="5" r="1.6" class="dot-pulse"/>
+                  <circle cx="24" cy="13" r="1.5" fill="currentColor" opacity="0.6"/>
+                  <circle cx="34" cy="9" r="1.8" class="dot-pulse-b"/>
+                  <polyline points="6,9 16,5 24,13 34,9" stroke="currentColor" stroke-width="0.75" opacity="0.55"/>
+                </svg>
               </div>
               <h3 class="project-title">NETSCOPE — Network Intelligence</h3>
               <p class="project-desc">Local network traffic monitoring and packet-analysis dashboard built around Wireshark/TShark for authorized interfaces.</p>
@@ -240,21 +278,33 @@
 
             <article class="project-card">
               <div class="project-meta">
-                <span class="project-category">Web Engineering</span>
-                <span class="project-status">Live Production</span>
+                <div class="project-meta-left">
+                  <span class="project-category">Web Engineering</span>
+                  <span class="project-status">Live Production</span>
+                </div>
+                <svg class="project-motif" viewBox="0 0 44 18" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="5" r="1.4" fill="currentColor" opacity="0.5"/>
+                  <circle cx="18" cy="5" r="1.5" class="dot-pulse"/>
+                  <circle cx="28" cy="5" r="1.4" fill="currentColor" opacity="0.5"/>
+                  <circle cx="38" cy="5" r="1.4" fill="currentColor" opacity="0.5"/>
+                  <circle cx="8" cy="13" r="1.4" fill="currentColor" opacity="0.5"/>
+                  <circle cx="18" cy="13" r="1.4" fill="currentColor" opacity="0.5"/>
+                  <circle cx="28" cy="13" r="1.5" class="dot-pulse-b"/>
+                  <circle cx="38" cy="13" r="1.4" fill="currentColor" opacity="0.5"/>
+                </svg>
               </div>
               <h3 class="project-title">Personal Engineering Portfolio</h3>
-              <p class="project-desc">Zero-dependency static portfolio deployed on GitHub Pages with custom domain DNS, modular assets, and technical SEO.</p>
+              <p class="project-desc">Zero-dependency static portfolio deployed on GitHub Pages with custom domain DNS, generative Canvas graphics, and technical SEO.</p>
               <p class="project-problem"><strong>Problem solved:</strong> Delivers a fast, accessible engineering profile on static hosting with zero third-party JavaScript overhead.</p>
               <ul class="project-features">
-                <li>Modular CSS token architecture with light and dark themes</li>
+                <li>Custom 2D Canvas generative dot engine with 5 formations</li>
                 <li>Dedicated static project detail pages and custom 404 fallback</li>
                 <li>Technical SEO with canonicals, JSON-LD, and XML sitemap</li>
               </ul>
               <div class="stack-row" aria-label="Technology stack">
                 <span class="stack-chip">HTML5</span>
                 <span class="stack-chip">CSS3</span>
-                <span class="stack-chip">JavaScript</span>
+                <span class="stack-chip">Canvas / JS</span>
                 <span class="stack-chip">GitHub Pages</span>
               </div>
               <div class="project-links">
@@ -266,8 +316,16 @@
 
             <article class="project-card">
               <div class="project-meta">
-                <span class="project-category">Front-End Practice</span>
-                <span class="project-status">Static Concept</span>
+                <div class="project-meta-left">
+                  <span class="project-category">Front-End Practice</span>
+                  <span class="project-status">Static Concept</span>
+                </div>
+                <svg class="project-motif" viewBox="0 0 44 18" fill="none" aria-hidden="true">
+                  <polygon points="22,2 38,9 22,16 6,9" stroke="currentColor" stroke-width="0.75" opacity="0.5"/>
+                  <circle cx="22" cy="9" r="1.7" class="dot-pulse"/>
+                  <circle cx="6" cy="9" r="1.2" fill="currentColor" opacity="0.55"/>
+                  <circle cx="38" cy="9" r="1.2" fill="currentColor" opacity="0.55"/>
+                </svg>
               </div>
               <h3 class="project-title">KUKKDU-KU — Restaurant Website</h3>
               <p class="project-desc">Single-page restaurant website concept built with pure HTML and CSS to practice visual layout structure and brand presentation.</p>
@@ -289,8 +347,17 @@
 
             <article class="project-card">
               <div class="project-meta">
-                <span class="project-category">Coursework &amp; Fundamentals</span>
-                <span class="project-status">2 Repositories</span>
+                <div class="project-meta-left">
+                  <span class="project-category">Coursework &amp; Fundamentals</span>
+                  <span class="project-status">2 Repositories</span>
+                </div>
+                <svg class="project-motif" viewBox="0 0 44 18" fill="none" aria-hidden="true">
+                  <line x1="6" y1="5" x2="38" y2="5" stroke="currentColor" stroke-width="0.7" opacity="0.45"/>
+                  <line x1="6" y1="13" x2="30" y2="13" stroke="currentColor" stroke-width="0.7" opacity="0.45"/>
+                  <circle cx="14" cy="5" r="1.5" class="dot-pulse"/>
+                  <circle cx="30" cy="13" r="1.5" class="dot-pulse-b"/>
+                  <circle cx="38" cy="5" r="1.3" fill="currentColor" opacity="0.55"/>
+                </svg>
               </div>
               <h3 class="project-title">Web Development Lab &amp; Assignments</h3>
               <p class="project-desc">18 structured workshop exercises and ECE lab experiments covering core HTML5 semantics, forms, validation, and accessibility.</p>
@@ -315,7 +382,7 @@
       </section>
 
       <!-- 5. Contact -->
-      <section id="contact" class="section" aria-labelledby="contact-title">
+      <section id="contact" class="section section-contact" aria-labelledby="contact-title">
         <div class="width contact-grid">
           <div>
             <span class="kicker">Contact</span>
@@ -338,6 +405,7 @@
             <p id="contact-feedback" class="contact-feedback" role="status" aria-live="polite"></p>
           </div>
         </div>
+        <canvas class="contact-horizon" data-mini-universe="contact-horizon" aria-hidden="true"></canvas>
       </section>
     </main>
 
