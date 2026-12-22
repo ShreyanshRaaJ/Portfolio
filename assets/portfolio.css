@@ -1451,6 +1451,13 @@ html[data-theme="dark"] .blog-thumb img {
   .brand-sub {
     display: none;
   }
+  .mobile-nav {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 16px 18px;
+  }
+  .mobile-nav a[href="/blog/"] {
+    color: var(--green);
+  }
   .hero {
     padding-block: 40px 48px;
   }
