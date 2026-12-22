@@ -1,1067 +1,87 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f1e8">
-  <meta name="description" content="Shreyansh Raj — ECE student, developer, and AI/ML explorer.">
-  <title>Shreyansh Raj — Portfolio | shreyanshraj.work</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Shreyansh Raj — Aspiring Security Engineer | Networking &amp; C++ Developer</title>
+  <meta name="description" content="Portfolio of Shreyansh Raj, B.Tech Electronics and Communication Engineering student and aspiring Security Engineer focused on cybersecurity, computer networking, C++, and systems development.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://shreyanshraj.work/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shreyansh Raj">
+  <meta property="og:title" content="Shreyansh Raj — Aspiring Security Engineer | Networking &amp; C++ Developer">
+  <meta property="og:description" content="B.Tech ECE student focused on cybersecurity, computer networking, Linux, and C++ systems programming. Projects include NETSCOPE Network Intelligence and the independent PHARMA INSIDER research publication.">
+  <meta property="og:url" content="https://shreyanshraj.work/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shreyansh Raj — Aspiring Security Engineer">
+  <meta name="twitter:description" content="B.Tech ECE student focused on cybersecurity, networking, Linux, and C++ development.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>(function(){try{var t=localStorage.getItem('site-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#111613':'#f4f1e8');}catch(e){}})();</script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f4f1e8;
-      --surface: #fbfaf6;
-      --raised: #ece7dc;
-      --ink: #1e221d;
-      --secondary: #3a4139;
-      --muted: #5d645c;
-      --line: #d8d3c7;
-      --green: #145b43;
-      --green-deep: #0f3f2f;
-      --green-soft: #e4ece4;
-      --on-green: #fffdf8;
-      --serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --paper: #111613;
-      --surface: #171f1b;
-      --raised: #1e2822;
-      --ink: #eef1eb;
-      --secondary: #c5cec7;
-      --muted: #93a198;
-      --line: #28342e;
-      --green: #58be90;
-      --green-deep: #7bd6ad;
-      --green-soft: #16261f;
-      --on-green: #0a1711;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 80px;
-    }
-
-    html.theme-switching *,
-    html.theme-switching *::before,
-    html.theme-switching *::after {
-      transition: none !important;
-    }
-
-    body {
-      margin: 0;
-      width: 100%;
-      min-width: 320px;
-      overflow-x: clip;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--green);
-      outline-offset: 3px;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: 16px;
-      top: -64px;
-      z-index: 100;
-      padding: 10px 16px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .skip-link:focus {
-      top: 12px;
-    }
-
-    .shell {
-      width: 100%;
-      overflow: clip;
-      background: var(--paper);
-    }
-
-    .width {
-      width: min(calc(100% - 48px), 1240px);
-      margin-inline: auto;
-    }
-
-    /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .header-inner {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--ink);
-      font: 600 17px/1.2 var(--serif);
-    }
-
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--green);
-      border-radius: 4px;
-      background: var(--green);
-      color: var(--on-green);
-      font: 500 13px/1 var(--mono);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      margin-left: auto;
-    }
-
-    .nav a,
-    .mobile-nav a {
-      color: var(--secondary);
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 150ms ease;
-    }
-
-    .nav a:hover,
-    .mobile-nav a:hover {
-      color: var(--green);
-    }
-
-    .nav-blog {
-      padding-left: 20px;
-      border-left: 1px solid var(--line);
-      color: var(--green);
-    }
-
-    .header-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex: none;
-    }
-
-    .theme-toggle,
-    .menu-button {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      transition: border-color 150ms ease, color 150ms ease;
-    }
-
-    .theme-toggle {
-      display: inline-grid;
-      place-items: center;
-    }
-
-    .theme-toggle:hover,
-    .menu-button:hover {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .theme-toggle svg {
-      width: 17px;
-      height: 17px;
-      display: block;
-    }
-
-    .theme-toggle .icon-sun {
-      display: none;
-    }
-
-    html[data-theme="dark"] .theme-toggle .icon-sun {
-      display: block;
-    }
-
-    html[data-theme="dark"] .theme-toggle .icon-moon {
-      display: none;
-    }
-
-    .menu-button {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .menu-button i {
-      display: block;
-      width: 16px;
-      height: 1.5px;
-      background: currentColor;
-      transition: transform 200ms ease, opacity 200ms ease;
-    }
-
-    .menu-button[aria-expanded="true"] i:first-child {
-      transform: translateY(6.5px) rotate(45deg);
-    }
-
-    .menu-button[aria-expanded="true"] i:nth-child(2) {
-      opacity: 0;
-    }
-
-    .menu-button[aria-expanded="true"] i:last-child {
-      transform: translateY(-6.5px) rotate(-45deg);
-    }
-
-    .mobile-nav {
-      display: none;
-      border-top: 1px solid var(--line);
-      background: var(--paper);
-    }
-
-    .mobile-nav[hidden] {
-      display: none;
-    }
-
-    .mobile-nav a {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    /* Hero */
-    section {
-      scroll-margin-top: 80px;
-    }
-
-    .hero {
-      min-height: min(720px, calc(100svh - 72px));
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
-      align-items: center;
-      gap: 64px;
-      padding-block: 76px;
-    }
-
-    .hero > div:first-child {
-      max-width: 620px;
-    }
-
-    .eyebrow,
-    .number {
-      display: block;
-      color: var(--green);
-      font: 500 13px/1.5 var(--sans);
-    }
-
-    .number {
-      margin-bottom: 14px;
-    }
-
-    .hero-name {
-      margin: 18px 0 12px;
-      color: var(--ink);
-      font: 400 clamp(56px, 6.8vw, 88px)/0.98 var(--serif);
-      letter-spacing: -0.025em;
-    }
-
-    .hero-role {
-      margin: 0 0 22px;
-      color: var(--green);
-      font-size: 16px;
-      font-weight: 500;
-    }
-
-    .hero-headline {
-      margin: 0 0 14px;
-      color: var(--ink);
-      font: 500 clamp(24px, 2.8vw, 34px)/1.18 var(--sans);
-      letter-spacing: -0.02em;
-    }
-
-    .hero-description {
-      max-width: 540px;
-      margin: 0;
-      color: var(--secondary);
-      font-size: 17px;
-      line-height: 1.7;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .action {
-      min-height: 46px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
-    }
-
-    .primary {
-      border-color: var(--green);
-      background: var(--green);
-      color: var(--on-green);
-    }
-
-    .primary:hover {
-      border-color: var(--green-deep);
-      background: var(--green-deep);
-    }
-
-    .secondary {
-      border-color: var(--line);
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    .secondary:hover {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .arrow {
-      display: inline-block;
-      transition: transform 150ms ease;
-    }
-
-    a:hover > .arrow,
-    .project-link:hover .arrow {
-      transform: translateX(3px);
-    }
-
-    .portfolio-index {
-      align-self: center;
-      padding: 24px 0 24px 32px;
-      border-left: 1px solid var(--line);
-    }
-
-    .portfolio-index-head,
-    .portfolio-index-foot {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .portfolio-index-head {
-      margin-bottom: 12px;
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .portfolio-index ol {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .portfolio-index li {
-      display: grid;
-      grid-template-columns: 36px minmax(0, 1fr);
-      align-items: center;
-      gap: 12px;
-      padding: 16px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .portfolio-index li:last-child {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .portfolio-index li > span {
-      color: var(--green);
-      font: 400 12px/1.4 var(--mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .portfolio-index li a {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      min-width: 0;
-    }
-
-    .portfolio-index li strong {
-      color: var(--ink);
-      font: 500 21px/1.2 var(--serif);
-      transition: color 150ms ease;
-    }
-
-    .portfolio-index li small {
-      color: var(--muted);
-      font-size: 12px;
-      text-align: right;
-    }
-
-    .portfolio-index li a:hover strong {
-      color: var(--green);
-    }
-
-    .portfolio-index-foot {
-      justify-content: flex-start;
-      margin-top: 16px;
-    }
-
-    /* Sections */
-    .section {
-      padding-block: 84px;
-      border-top: 1px solid var(--line);
-    }
-
-    .section-title {
-      margin: 0 0 18px;
-      color: var(--ink);
-      font: 400 clamp(36px, 4vw, 52px)/1.1 var(--serif);
-      letter-spacing: -0.02em;
-    }
-
-    .copy {
-      max-width: 720px;
-      margin: 0;
-      color: var(--secondary);
-      font-size: 16px;
-      line-height: 1.75;
-    }
-
-    /* About + Hairline Figure */
-    .about-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
-      align-items: center;
-      gap: 64px;
-    }
-
-    .hairline-stage {
-      --hx: 0;
-      --hy: 0;
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 100%;
-      user-select: none;
-    }
-
-    .hairline-svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      overflow: visible;
-    }
-
-    .hairline-layer {
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-
-    .hairline-layer[data-depth="1"] {
-      transform: translate(calc(var(--hx) * 4px), calc(var(--hy) * 3px));
-    }
-
-    .hairline-layer[data-depth="2"] {
-      transform: translate(calc(var(--hx) * 9px), calc(var(--hy) * 7px));
-    }
-
-    .hairline-layer[data-depth="3"] {
-      transform: translate(calc(var(--hx) * 14px), calc(var(--hy) * 11px));
-    }
-
-    .about-figure {
-      padding: 20px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--green);
-    }
-
-    .about-figure-caption {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font: 400 11px/1.3 var(--mono);
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0 24px;
-      margin-top: 32px;
-      border-top: 1px solid var(--line);
-    }
-
-    .skill {
-      min-height: 74px;
-      padding: 16px 0;
-      display: grid;
-      grid-template-columns: 20px minmax(0, 1fr);
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid var(--line);
-      transition: border-color 150ms ease;
-    }
-
-    .skill:hover {
-      border-color: var(--green);
-    }
-
-    .skill-icon {
-      width: 18px;
-      height: 18px;
-      color: var(--green);
-      stroke-width: 1.6;
-    }
-
-    .skill-name {
-      color: var(--ink);
-      font-size: 15px;
-      font-weight: 500;
-    }
-
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.28fr) minmax(300px, 0.72fr);
-      grid-auto-rows: min-content;
-      gap: 16px 36px;
-      margin-top: 32px;
-      align-items: start;
-    }
-
-    .project {
-      min-width: 0;
-      border-top: 1px solid var(--line);
-      transition: border-color 150ms ease;
-    }
-
-    .project:hover {
-      border-color: var(--green);
-    }
-
-    .project-pharma {
-      grid-column: 1;
-      grid-row: 1 / span 3;
-    }
-
-    .project-vexora {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    .project-medi {
-      grid-column: 2;
-      grid-row: 2;
-    }
-
-    .project-biryani {
-      grid-column: 2;
-      grid-row: 3;
-    }
-
-    .preview-pi {
-      position: relative;
-      height: 256px;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      border-bottom: 1px solid var(--line);
-      background: var(--green-soft);
-      color: var(--green);
-      overflow: hidden;
-    }
-
-    .preview-pi .hairline-stage {
-      max-width: 320px;
-    }
-
-    .preview-pi-meta {
-      position: absolute;
-      right: 16px;
-      bottom: 12px;
-      left: 16px;
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font: 400 11px/1.3 var(--mono);
-    }
-
-    .project-body {
-      padding: 18px 0 22px;
-    }
-
-    .project-pharma .project-body {
-      padding: 22px 0 24px;
-    }
-
-    .project-type {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--green);
-      font: 500 13px/1.4 var(--sans);
-    }
-
-    .project-title {
-      margin: 0 0 8px;
-      color: var(--ink);
-      font: 500 22px/1.2 var(--serif);
-    }
-
-    .project-pharma .project-title {
-      font-size: 26px;
-    }
-
-    .project-desc {
-      margin: 0;
-      color: var(--secondary);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin: 14px 0 16px;
-    }
-
-    .tag {
-      color: var(--muted);
-      font: 400 12px/1.4 var(--sans);
-    }
-
-    .details-button {
-      width: 100%;
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
-      transition: border-color 150ms ease, color 150ms ease;
-    }
-
-    .details-button:hover {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .details-button .chevron {
-      display: inline-block;
-      transition: transform 200ms ease;
-    }
-
-    .details-button[aria-expanded="true"] .chevron {
-      transform: rotate(180deg);
-    }
-
-    .detail-panel {
-      padding: 12px 0 0;
-      color: var(--secondary);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .detail-panel p {
-      margin: 0;
-    }
-
-    .detail-panel[hidden] {
-      display: none;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--green);
-      color: var(--green);
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 150ms ease, border-color 150ms ease;
-    }
-
-    .project-link:hover {
-      border-color: var(--green-deep);
-      color: var(--green-deep);
-    }
-
-    /* Journey */
-    .journey-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0 20px;
-      margin-top: 32px;
-    }
-
-    .journey-item {
-      min-height: 76px;
-      padding: 16px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 150ms ease;
-    }
-
-    .journey-item:hover {
-      border-color: var(--green);
-    }
-
-    .journey-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .journey-name {
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.4;
-    }
-
-    /* Contact */
-    .contact-box {
-      padding: 40px;
-      border: 1px solid var(--line);
-      background: var(--green-soft);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.78fr);
-      gap: 48px;
-      align-items: center;
-    }
-
-    .contact-actions {
-      display: grid;
-      gap: 8px;
-    }
-
-    .contact-link {
-      min-height: 48px;
-      padding: 12px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 150ms ease, border-color 150ms ease;
-    }
-
-    .contact-link:hover {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .contact-note {
-      margin: 14px 0 0;
-      color: var(--secondary);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    /* Footer */
-    .footer {
-      padding: 28px 0 36px;
-      border-top: 1px solid var(--line);
-      background: var(--paper);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-credit {
-      color: var(--secondary);
-      font-size: 13px;
-    }
-
-    .footer-right {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--secondary);
-      font-size: 13px;
-    }
-
-    .status::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .footer-right a {
-      color: var(--secondary);
-      font-size: 13px;
-      transition: color 150ms ease;
-    }
-
-    .footer-right a:hover {
-      color: var(--green);
-    }
-
-    .top-button {
-      padding: 8px 12px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 13px;
-      transition: border-color 150ms ease, color 150ms ease;
-    }
-
-    .top-button:hover {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .nav {
-        gap: 18px;
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=1">
+  <script defer src="/assets/portfolio.js?v=1"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Shreyansh Raj",
+        "url": "https://shreyanshraj.work/",
+        "email": "mailto:shreyanshrjj@gmail.com",
+        "jobTitle": "Aspiring Security Engineer",
+        "description": "B.Tech Electronics and Communication Engineering student focused on cybersecurity, computer networking, C++, Linux, and software development.",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Ghaziabad, India"
+        },
+        "knowsAbout": [
+          "Cybersecurity",
+          "Computer Networking",
+          "TCP/IP",
+          "Packet Analysis",
+          "Wireshark",
+          "C++",
+          "Linux",
+          "Software Development"
+        ],
+        "sameAs": [
+          "https://github.com/ShreyanshRaaJ",
+          "https://www.linkedin.com/in/shreyansh-raj-53aa91435/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Shreyansh Raj — Portfolio",
+        "url": "https://shreyanshraj.work/"
       }
-      .hero {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-        gap: 36px;
-      }
-      .about-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
-      }
-      .about-figure {
-        max-width: 360px;
-      }
-      .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .journey-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px 20px;
-      }
-      .projects-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-        gap: 14px 24px;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .nav {
-        display: none;
-      }
-      .menu-button {
-        display: flex;
-      }
-      .mobile-nav {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0 20px;
-        padding: 8px 24px 20px;
-      }
-      .hero {
-        min-height: 0;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 44px;
-        padding-block: 60px;
-      }
-      .portfolio-index {
-        padding-left: 24px;
-      }
-      .contact-box {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
-      }
-    }
-
-    @media (max-width: 620px) {
-      .width {
-        width: min(calc(100% - 32px), 1240px);
-      }
-      .header-inner {
-        min-height: 66px;
-      }
-      .hero {
-        gap: 36px;
-        padding-block: 48px 44px;
-      }
-      .hero-name {
-        font-size: clamp(48px, 13.5vw, 68px);
-      }
-      .hero-description {
-        font-size: 16px;
-      }
-      .portfolio-index {
-        padding: 18px 0 18px 16px;
-      }
-      .portfolio-index li a {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 2px;
-      }
-      .portfolio-index li small {
-        text-align: left;
-      }
-      .section {
-        padding-block: 60px;
-      }
-      .section-title {
-        font-size: 36px;
-      }
-      .skills-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .projects-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
-      }
-      .project-pharma,
-      .project-vexora,
-      .project-medi,
-      .project-biryani {
-        grid-column: auto;
-        grid-row: auto;
-      }
-      .preview-pi {
-        height: 210px;
-      }
-      .journey-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0 16px;
-      }
-      .contact-box {
-        padding: 24px;
-      }
-      .footer-inner {
-        align-items: flex-start;
-      }
-      .footer-right {
-        width: 100%;
-        justify-content: space-between;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .hairline-layer {
-        transform: none !important;
-      }
-    }
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" defer></script>
+    ]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#home">Skip to content</a>
+  <a class="skip-link" href="#home">Skip to main content</a>
   <div class="shell">
     <header class="header">
       <div class="width header-inner">
-        <a href="#home" class="brand">
+        <a href="#home" class="brand" aria-label="Shreyansh Raj — Home">
           <span class="brand-mark" aria-hidden="true">SR</span>
-          <span>Shreyansh Raj</span>
+          <span class="brand-copy">
+            <span class="brand-name">Shreyansh Raj</span>
+            <span class="brand-sub">Aspiring Security Engineer</span>
+          </span>
         </a>
         <nav class="nav" aria-label="Primary navigation">
           <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
+          <a class="nav-blog" href="/blog/" title="PHARMA INSIDER — Independent Research Publication">Blog <span aria-hidden="true">↗</span></a>
           <a href="#contact">Contact</a>
-          <a class="nav-blog" href="/blog/">PHARMA INSIDER</a>
         </nav>
         <div class="header-controls">
           <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
@@ -1076,214 +96,433 @@
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="/blog/">Blog · PHARMA INSIDER ↗</a>
         <a href="#contact">Contact</a>
-        <a href="/blog/">PHARMA INSIDER ↗</a>
       </nav>
     </header>
 
     <main>
       <section id="home" class="width hero" aria-labelledby="hero-name">
-        <div>
-          <span class="eyebrow">Developer / Explorer</span>
+        <div class="hero-copy-col">
+          <span class="eyebrow">B.Tech · Electronics &amp; Communication Engineering · Ghaziabad, India</span>
           <h1 id="hero-name" class="hero-name">Shreyansh Raj</h1>
-          <p class="hero-role">ECE Student | Developer | AI/ML Explorer</p>
-          <p class="hero-headline">Turning curiosity into code</p>
-          <p class="hero-description">An engineering student exploring software development, artificial intelligence, and innovative technology.</p>
-          <div class="actions">
-            <a class="action primary" href="#projects">Explore My Work <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="action secondary" href="#contact">Let's Connect</a>
+          <p class="hero-role">Aspiring Security Engineer · Networking &amp; C++ Developer</p>
+          <p class="hero-summary">Building engineering fundamentals in computer networking, network security, Linux, and C++ systems programming — inspecting how packets move across real networks and building practical software tools.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="https://github.com/ShreyanshRaaJ" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/shreyansh-raj-53aa91435/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta" aria-label="Quick availability and focus">
+            <span><strong>Direction:</strong> Security &amp; Network Engineering</span>
+            <span><strong>Opportunities:</strong> Internships &amp; Entry-Level Roles</span>
           </div>
         </div>
-        <aside class="portfolio-index" aria-label="Selected projects">
-          <div class="portfolio-index-head">
-            <span>Selected projects</span>
-            <span>Four entries</span>
+
+        <aside class="dossier" aria-label="Technical overview">
+          <div class="dossier-head">
+            <span>Engineering Profile</span>
+            <span>shreyanshraj.work</span>
           </div>
-          <ol>
-            <li><span>01</span><a href="#projects"><strong>VEXORA</strong><small>AI and gaming</small></a></li>
-            <li><span>02</span><a href="#projects"><strong>MediPocket</strong><small>Healthcare concept</small></a></li>
-            <li><span>03</span><a href="#projects"><strong>KUKKDU-KU</strong><small>Website development</small></a></li>
-            <li><span>04</span><a href="/blog/"><strong>PHARMA INSIDER</strong><small>Research publication</small></a></li>
+          <dl class="dossier-facts">
+            <div class="dossier-fact">
+              <dt>Education</dt>
+              <dd>B.Tech — Electronics &amp; Communication Engineering</dd>
+            </div>
+            <div class="dossier-fact">
+              <dt>Core Focus</dt>
+              <dd>Cybersecurity · Networking · C++ · Systems</dd>
+            </div>
+            <div class="dossier-fact">
+              <dt>Practice Lab</dt>
+              <dd>VMware Workstation Pro · Kali Linux · Wireshark · Packet Tracer</dd>
+            </div>
+          </dl>
+          <p class="dossier-index-label">Selected Work &amp; Publication</p>
+          <ol class="dossier-index">
+            <li><span>01</span><a href="#projects"><strong>NETSCOPE</strong><small>Network intelligence</small></a></li>
+            <li><span>02</span><a href="#projects"><strong>Portfolio &amp; Web Architecture</strong><small>Static engineering</small></a></li>
+            <li><span>03</span><a href="/blog/"><strong>PHARMA INSIDER</strong><small>Research publication ↗</small></a></li>
+            <li><span>04</span><a href="#projects"><strong>Front-End &amp; Web Lab</strong><small>HTML / CSS projects</small></a></li>
           </ol>
-          <div class="portfolio-index-foot">Engineering · Software · Research</div>
         </aside>
       </section>
 
       <section id="about" class="section" aria-labelledby="about-title">
-        <div class="width about-layout">
-          <div>
-            <span class="number">01 / Introduction</span>
-            <h2 id="about-title" class="section-title">A Little About Me</h2>
-            <p class="copy">I'm Shreyansh Raj, an Electronics and Communication Engineering student interested in programming, AI/ML, and building useful digital products. I like following an idea from a question to something I can make and learn from.</p>
-          </div>
-          <figure class="about-figure" aria-hidden="true">
-            <div class="hairline-stage" data-hairline>
-              <svg class="hairline-svg" viewBox="0 0 260 170" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <g class="hairline-layer" data-depth="1" opacity="0.32">
-                  <polygon points="130,142 232,94 130,46 28,94" stroke-width="1"/>
-                  <line x1="79" y1="70" x2="181" y2="118" stroke-width="0.75" stroke-dasharray="3 4"/>
-                  <line x1="181" y1="70" x2="79" y2="118" stroke-width="0.75" stroke-dasharray="3 4"/>
-                </g>
-                <g class="hairline-layer" data-depth="2" opacity="0.62">
-                  <polygon points="130,118 206,82 130,46 54,82" stroke-width="1.1"/>
-                  <polyline points="54,82 54,92 130,128 206,92 206,82" stroke-width="1"/>
-                  <line x1="130" y1="118" x2="130" y2="128" stroke-width="1"/>
-                </g>
-                <g class="hairline-layer" data-depth="3">
-                  <polygon points="130,84 182,59 130,34 78,59" stroke-width="1.35"/>
-                  <polyline points="78,59 78,70 130,95 182,70 182,59" stroke-width="1.2"/>
-                  <line x1="130" y1="84" x2="130" y2="95" stroke-width="1.2"/>
-                  <circle cx="130" cy="59" r="3.5" fill="currentColor" stroke="none"/>
-                  <circle cx="105" cy="59" r="2" fill="currentColor" stroke="none" opacity="0.7"/>
-                  <circle cx="155" cy="59" r="2" fill="currentColor" stroke="none" opacity="0.7"/>
-                  <line x1="108" y1="59" x2="126" y2="59" stroke-width="1"/>
-                  <line x1="134" y1="59" x2="152" y2="59" stroke-width="1"/>
-                </g>
-              </svg>
+        <div class="width about-grid">
+          <div class="about-prose">
+            <span class="section-kicker">01 / Background &amp; Direction</span>
+            <h2 id="about-title" class="section-title">Engineering fundamentals first.</h2>
+            <p>I am a B.Tech student in Electronics and Communication Engineering building toward a career as a <strong>Security Engineer</strong>. My technical focus spans computer networking, TCP/IP traffic behavior, Linux environments, C and C++ programming, and clean software development.</p>
+            <p>Rather than treating security as theory, I learn by inspecting live packet metadata in authorized local environments, simulating network topologies, and building small, inspectable software projects from first principles.</p>
+            <div class="credibility-note">
+              <strong>Approach &amp; scope:</strong> I am an undergraduate engineering learner and project builder focused on defensive fundamentals and responsible security research — not claiming commercial penetration-testing credentials.
             </div>
-            <figcaption class="about-figure-caption">
-              <span>ECE · Software · AI</span>
-              <span>Interactive diagram</span>
-            </figcaption>
-          </figure>
+            <div class="edu-grid">
+              <div class="edu-item">
+                <span>Degree Program</span>
+                <strong>B.Tech, Electronics &amp; Communication Engineering</strong>
+              </div>
+              <div class="edu-item">
+                <span>Primary Interests</span>
+                <strong>Cybersecurity, Networking, C++ &amp; Systems</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <figure class="lab-figure" aria-hidden="true">
+              <div class="hairline-stage" data-hairline>
+                <svg class="hairline-svg" viewBox="0 0 280 165" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <g class="hairline-layer" data-depth="1" opacity="0.3">
+                    <polygon points="140,144 252,92 140,40 28,92" stroke-width="1"/>
+                    <line x1="84" y1="66" x2="196" y2="118" stroke-width="0.75" stroke-dasharray="3 4"/>
+                    <line x1="196" y1="66" x2="84" y2="118" stroke-width="0.75" stroke-dasharray="3 4"/>
+                  </g>
+                  <g class="hairline-layer" data-depth="2" opacity="0.62">
+                    <polygon points="140,118 220,81 140,44 60,81" stroke-width="1.15"/>
+                    <polyline points="60,81 60,91 140,128 220,91 220,81" stroke-width="1"/>
+                    <line x1="140" y1="118" x2="140" y2="128" stroke-width="1"/>
+                  </g>
+                  <g class="hairline-layer" data-depth="3">
+                    <polygon points="140,84 196,58 140,32 84,58" stroke-width="1.4"/>
+                    <polyline points="84,58 84,68 140,94 196,68 196,58" stroke-width="1.2"/>
+                    <line x1="140" y1="84" x2="140" y2="94" stroke-width="1.2"/>
+                    <circle cx="140" cy="58" r="4" fill="currentColor" stroke="none"/>
+                    <circle cx="112" cy="58" r="2.2" fill="currentColor" stroke="none" opacity="0.75"/>
+                    <circle cx="168" cy="58" r="2.2" fill="currentColor" stroke="none" opacity="0.75"/>
+                    <line x1="115" y1="58" x2="135" y2="58" stroke-width="1.1"/>
+                    <line x1="145" y1="58" x2="165" y2="58" stroke-width="1.1"/>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="lab-figure-caption">
+                <span>Isolated VM Lab</span>
+                <span>Packet · Topology · Host</span>
+              </figcaption>
+            </figure>
+            <div class="lab-body">
+              <h3 class="lab-title">Local Security &amp; Networking Lab</h3>
+              <ul class="lab-list">
+                <li><strong>VMware Workstation Pro</strong><span>Running isolated virtual machines on Windows for safe hands-on systems practice.</span></li>
+                <li><strong>Kali Linux &amp; Linux CLI</strong><span>Building command-line fluency, filesystem permissions, and security fundamentals.</span></li>
+                <li><strong>Wireshark &amp; TShark</strong><span>Capturing and analyzing packet headers, protocols, and traffic metadata.</span></li>
+                <li><strong>Cisco Packet Tracer</strong><span>Designing and simulating multi-node network topologies and routing behavior.</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="skills" class="section" aria-labelledby="skills-title">
         <div class="width">
-          <span class="number">02 / Toolkit</span>
-          <h2 id="skills-title" class="section-title">Skills &amp; Interests</h2>
-          <p class="copy">Technologies and fields I work with and continue to explore.</p>
-          <div class="skills-grid">
-            <div class="skill"><i data-lucide="braces" class="skill-icon"></i><span class="skill-name">C++</span></div>
-            <div class="skill"><i data-lucide="terminal" class="skill-icon"></i><span class="skill-name">Python</span></div>
-            <div class="skill"><i data-lucide="code-xml" class="skill-icon"></i><span class="skill-name">HTML</span></div>
-            <div class="skill"><i data-lucide="layers-3" class="skill-icon"></i><span class="skill-name">CSS</span></div>
-            <div class="skill"><i data-lucide="git-branch" class="skill-icon"></i><span class="skill-name">Git &amp; GitHub</span></div>
-            <div class="skill"><i data-lucide="cpu" class="skill-icon"></i><span class="skill-name">Embedded Systems</span></div>
-            <div class="skill"><i data-lucide="brain-circuit" class="skill-icon"></i><span class="skill-name">Artificial Intelligence</span></div>
-            <div class="skill"><i data-lucide="network" class="skill-icon"></i><span class="skill-name">Machine Learning</span></div>
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">02 / Technical Toolkit</span>
+              <h2 id="skills-title" class="section-title">Skills &amp; Core Technologies</h2>
+              <p class="section-copy">Organized by engineering domain for fast review — reflecting tools actively used in coursework, personal lab environments, and public repositories.</p>
+            </div>
+          </div>
+
+          <div class="skills-domains">
+            <div class="domain-col">
+              <div class="domain-head">
+                <svg class="domain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <h3>Programming &amp; Systems</h3>
+              </div>
+              <ul class="skill-list">
+                <li><span>C++</span><small>Core focus</small></li>
+                <li><span>C</span><small>Systems</small></li>
+                <li><span>Python</span><small>Tooling</small></li>
+                <li><span>Embedded Systems</span><small>ECE</small></li>
+              </ul>
+            </div>
+
+            <div class="domain-col">
+              <div class="domain-head">
+                <svg class="domain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <h3>Networking &amp; Security</h3>
+              </div>
+              <ul class="skill-list">
+                <li><span>TCP/IP Fundamentals</span><small>Protocols</small></li>
+                <li><span>Packet Analysis</span><small>Traffic</small></li>
+                <li><span>Wireshark &amp; TShark</span><small>Capture</small></li>
+                <li><span>Cisco Packet Tracer</span><small>Simulation</small></li>
+              </ul>
+            </div>
+
+            <div class="domain-col">
+              <div class="domain-head">
+                <svg class="domain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <h3>Operating Systems &amp; Labs</h3>
+              </div>
+              <ul class="skill-list">
+                <li><span>Linux &amp; CLI</span><small>Practice</small></li>
+                <li><span>Kali Linux</span><small>Lab VM</small></li>
+                <li><span>VMware Workstation Pro</span><small>Virtualization</small></li>
+                <li><span>Windows</span><small>Host OS</small></li>
+              </ul>
+            </div>
+
+            <div class="domain-col">
+              <div class="domain-head">
+                <svg class="domain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <h3>Web &amp; Dev Workflow</h3>
+              </div>
+              <ul class="skill-list">
+                <li><span>HTML5 &amp; Semantic UI</span><small>Frontend</small></li>
+                <li><span>CSS3 &amp; Responsive Design</span><small>Layout</small></li>
+                <li><span>JavaScript (Vanilla)</span><small>Interactivity</small></li>
+                <li><span>Git, GitHub &amp; VS Code</span><small>Workflow</small></li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="projects" class="section" aria-labelledby="projects-title">
         <div class="width">
-          <span class="number">03 / Selected ideas</span>
-          <h2 id="projects-title" class="section-title">Featured Projects</h2>
-          <div class="projects-grid">
-            <article class="project project-pharma">
-              <div class="preview-pi" aria-hidden="true">
-                <div class="hairline-stage" data-hairline>
-                  <svg class="hairline-svg" viewBox="0 0 320 190" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                    <g class="hairline-layer" data-depth="1" opacity="0.28">
-                      <polygon points="160,162 288,102 160,42 32,102" stroke-width="1"/>
-                      <line x1="96" y1="72" x2="224" y2="132" stroke-width="0.75" stroke-dasharray="3 4"/>
-                      <line x1="224" y1="72" x2="96" y2="132" stroke-width="0.75" stroke-dasharray="3 4"/>
-                    </g>
-                    <g class="hairline-layer" data-depth="2" opacity="0.6">
-                      <polygon points="160,136 254,92 160,48 66,92" stroke-width="1.15"/>
-                      <polyline points="66,92 66,102 160,146 254,102 254,92" stroke-width="1"/>
-                      <line x1="112" y1="84" x2="188" y2="119" stroke-width="0.9"/>
-                      <line x1="126" y1="76" x2="202" y2="111" stroke-width="0.9"/>
-                    </g>
-                    <g class="hairline-layer" data-depth="3">
-                      <polygon points="160,104 228,72 160,40 92,72" stroke-width="1.45"/>
-                      <polyline points="92,72 92,82 160,114 228,82 228,72" stroke-width="1.25"/>
-                      <line x1="160" y1="104" x2="160" y2="114" stroke-width="1.25"/>
-                      <circle cx="160" cy="72" r="14" stroke-width="1.2"/>
-                      <text x="160" y="76" text-anchor="middle" fill="currentColor" stroke="none" font-family="Newsreader, Georgia, serif" font-size="13" font-weight="600">PI</text>
-                    </g>
-                  </svg>
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">03 / Engineering Projects</span>
+              <h2 id="projects-title" class="section-title">Selected Technical Work</h2>
+              <p class="section-copy">Real projects backed by public GitHub repositories, documented with scope, architecture, and honest boundaries.</p>
+            </div>
+            <a class="text-link" href="https://github.com/ShreyanshRaaJ?tab=repositories" target="_blank" rel="noopener noreferrer">All GitHub repositories <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="projects-list">
+            <article class="project-card featured">
+              <div>
+                <div class="project-top">
+                  <span class="project-badge">Flagship · Networking &amp; Security</span>
+                  <span class="project-status">Academic Deliverable · Local App</span>
                 </div>
-                <div class="preview-pi-meta">
-                  <span>PHARMA INSIDER</span>
-                  <span>/blog/</span>
+                <h3 class="project-title">NETSCOPE — Network Intelligence</h3>
+                <p class="project-summary">A local network monitoring and packet-analysis dashboard built to inspect authorized interfaces via Wireshark/TShark, providing live protocol summaries, IP observations, read-only Windows Defender Firewall status, and labeled synthetic demo data.</p>
+                <div class="project-stack" aria-label="Technology stack">
+                  <span class="stack-chip">Python 3.10+</span>
+                  <span class="stack-chip">Wireshark / TShark</span>
+                  <span class="stack-chip">Npcap</span>
+                  <span class="stack-chip">Localhost Dashboard (127.0.0.1:5000)</span>
+                  <span class="stack-chip">Windows Defender Firewall</span>
+                </div>
+                <div class="project-actions">
+                  <a class="btn btn-primary" href="https://github.com/ShreyanshRaaJ/Network-Intelligence" target="_blank" rel="noopener noreferrer">View Documentation Repo <span class="arrow" aria-hidden="true">↗</span></a>
+                  <a class="project-ext" href="https://github.com/ShreyanshRaaJ/Network-Intelligence/blob/main/Project_Report.pdf" target="_blank" rel="noopener noreferrer">Project Report (PDF) <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+                <button class="details-button" type="button" aria-expanded="false" aria-controls="netscope-details">
+                  <span>Architecture, Challenges &amp; Responsible-Use Design</span>
+                  <span class="chevron" aria-hidden="true">↓</span>
+                </button>
+                <div id="netscope-details" class="detail-panel" hidden>
+                  <p><strong>Problem &amp; Objective:</strong> Raw packet streams are difficult to interpret quickly during learning and diagnostics. NETSCOPE organizes live capture output into protocol distributions, IP/host tables, and traffic analytics while keeping safety guardrails explicit.</p>
+                  <p><strong>Key Features:</strong> Live packet metadata &amp; protocol summaries; IP analysis and host observations; packet exploration views; read-only Windows Defender Firewall status check; clearly labeled synthetic demo dataset for offline exploration.</p>
+                  <p><strong>Security &amp; Engineering Boundaries:</strong> Inspects packet metadata only (does not retain packet payload bytes), never modifies system firewall rules, and explicitly excludes interception, decryption, spoofing, or MITM functionality.</p>
+                  <p><strong>Repository Contents:</strong> Public deliverables repository includes the full project report, output documentation, classroom work, and source-code documentation.</p>
                 </div>
               </div>
-              <div class="project-body">
-                <span class="project-type">Research publication · In progress</span>
-                <h3 class="project-title">PHARMA INSIDER</h3>
-                <p class="project-desc">An independent educational publication exploring pharmaceutical business models, financial performance, manufacturing and industry research.</p>
-                <div class="tags">
-                  <span class="tag">Industry research</span>
-                  <span class="tag">Editorial</span>
-                </div>
-                <a class="project-link" href="/blog/">Explore PHARMA INSIDER <span class="arrow" aria-hidden="true">→</span></a>
+
+              <div class="featured-specs">
+                <h4>Technical Snapshot</h4>
+                <ul class="spec-list">
+                  <li><strong>Problem:</strong> Make local packet capture and host traffic visibility clear without exposing payload contents.</li>
+                  <li><strong>Capture Engine:</strong> Interfaces with locally installed Wireshark / TShark and Npcap on Windows.</li>
+                  <li><strong>Data Handling:</strong> Metadata-only live analysis with a synthetic demo mode clearly separated from real captures.</li>
+                  <li><strong>Host Safety:</strong> Read-only firewall state inspection — zero mutation of OS security policies.</li>
+                </ul>
               </div>
             </article>
 
-            <article class="project project-vexora">
-              <div class="project-body">
-                <span class="project-type">AI × Gaming</span>
-                <h3 class="project-title">VEXORA</h3>
-                <p class="project-desc">An exploration of artificial intelligence, computer vision, voice AI, and gaming.</p>
-                <div class="tags">
-                  <span class="tag">Computer Vision</span>
-                  <span class="tag">Voice AI</span>
-                </div>
-                <button class="details-button" type="button" aria-expanded="false" aria-controls="vexora-details">
-                  <span>Project details</span>
-                  <span class="chevron" aria-hidden="true">↓</span>
-                </button>
-                <div id="vexora-details" class="detail-panel" hidden>
-                  <p>A project concept bringing together gaming and AI ideas, including computer vision and voice interaction. No live demo is linked here.</p>
-                </div>
+            <article class="project-card">
+              <div class="project-top">
+                <span class="project-badge">Web Architecture &amp; Deployment</span>
+                <span class="project-status">Live Production · Static</span>
+              </div>
+              <h3 class="project-title">Personal Portfolio &amp; PHARMA INSIDER Platform</h3>
+              <p class="project-summary">Zero-dependency static web architecture deployed on GitHub Pages with custom domain DNS (<code>shreyanshraj.work</code>), housing both this engineering portfolio and a 40+ route research publication under <code>/blog/</code>.</p>
+              <div class="project-stack" aria-label="Technology stack">
+                <span class="stack-chip">HTML5</span>
+                <span class="stack-chip">CSS Tokens</span>
+                <span class="stack-chip">Vanilla JS</span>
+                <span class="stack-chip">GitHub Pages</span>
+                <span class="stack-chip">SEO / JSON-LD</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-ext" href="https://github.com/ShreyanshRaaJ/Portfolio" target="_blank" rel="noopener noreferrer">GitHub Repo <span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="project-ext" href="/blog/">Live Blog Route (/blog/) <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <button class="details-button" type="button" aria-expanded="false" aria-controls="portfolio-details">
+                <span>Implementation &amp; Engineering Details</span>
+                <span class="chevron" aria-hidden="true">↓</span>
+              </button>
+              <div id="portfolio-details" class="detail-panel" hidden>
+                <p><strong>Problem &amp; Objective:</strong> Host both a fast engineering portfolio and a structured multi-page research publication with zero backend costs, zero third-party JS dependencies, and strict cross-page consistency.</p>
+                <p><strong>Technical Highlights:</strong> Shared light/dark CSS token architecture with flicker-free <code>localStorage</code> synchronization across <code>/</code> and <code>/blog/</code>, client-side search and directory filtering, article TOC scrollspy, semantic landmarks, and automated <code>sitemap.xml</code> / structured data.</p>
+                <p><strong>Contribution:</strong> End-to-end static architecture, domain configuration (<code>CNAME</code>), responsive styling, accessibility review, and deployment workflow.</p>
               </div>
             </article>
 
-            <article class="project project-medi">
-              <div class="project-body">
-                <span class="project-type">Healthcare Technology Concept</span>
-                <h3 class="project-title">MediPocket</h3>
-                <p class="project-desc">A healthcare-focused concept exploring access to medical information, doctor consultations, and appointments.</p>
-                <div class="tags">
-                  <span class="tag">Healthcare</span>
-                  <span class="tag">Concept</span>
-                </div>
-                <button class="details-button" type="button" aria-expanded="false" aria-controls="medi-details">
-                  <span>Project details</span>
-                  <span class="chevron" aria-hidden="true">↓</span>
-                </button>
-                <div id="medi-details" class="detail-panel" hidden>
-                  <p>MediPocket explores how a digital experience might bring medical information, consultations, and appointment discovery together. It is presented as a concept, not a healthcare service.</p>
-                </div>
+            <article class="project-card">
+              <div class="project-top">
+                <span class="project-badge">Front-End Practice</span>
+                <span class="project-status">Static Concept · HTML/CSS</span>
+              </div>
+              <h3 class="project-title">KUKKDU-KU — Restaurant Web Concept</h3>
+              <p class="project-summary">A single-page restaurant website concept focused on semantic HTML sectioning, menu/brand presentation, and visual layout discipline without external CSS frameworks.</p>
+              <div class="project-stack" aria-label="Technology stack">
+                <span class="stack-chip">HTML5</span>
+                <span class="stack-chip">CSS3</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-ext" href="https://github.com/ShreyanshRaaJ/Biriyani_Project" target="_blank" rel="noopener noreferrer">GitHub Repo <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <button class="details-button" type="button" aria-expanded="false" aria-controls="kukkdu-details">
+                <span>Implementation &amp; Scope</span>
+                <span class="chevron" aria-hidden="true">↓</span>
+              </button>
+              <div id="kukkdu-details" class="detail-panel" hidden>
+                <p><strong>Objective:</strong> Practice translating a consumer food brand brief into clean, self-contained HTML and CSS layout sections.</p>
+                <p><strong>Scope &amp; Status:</strong> Early front-end concept stored on GitHub (<code>PROJECT_KUKKDU-KU.html</code>). Not a live commercial store or ordering backend.</p>
               </div>
             </article>
 
-            <article class="project project-biryani">
-              <div class="project-body">
-                <span class="project-type">Website Development</span>
-                <h3 class="project-title">KUKKDU-KU</h3>
-                <p class="project-desc">A chicken biryani website concept featuring bold branding and a food-focused design.</p>
-                <div class="tags">
-                  <span class="tag">Web Design</span>
-                  <span class="tag">Branding</span>
-                </div>
-                <button class="details-button" type="button" aria-expanded="false" aria-controls="biryani-details">
-                  <span>Project details</span>
-                  <span class="chevron" aria-hidden="true">↓</span>
-                </button>
-                <div id="biryani-details" class="detail-panel" hidden>
-                  <p>A website concept centered on a memorable chicken biryani identity, expressive food presentation, and a clear browsing experience. No live project link has been provided.</p>
-                </div>
+            <article class="project-card">
+              <div class="project-top">
+                <span class="project-badge">Coursework &amp; Web Fundamentals</span>
+                <span class="project-status">2 Public Repositories</span>
+              </div>
+              <h3 class="project-title">Web Development Lab &amp; Workshop Assignments</h3>
+              <p class="project-summary">Structured collection of 18 workshop exercises and ECE web development lab experiments covering document structure, semantic elements, accessible forms, validation, and responsive tables.</p>
+              <div class="project-stack" aria-label="Technology stack">
+                <span class="stack-chip">HTML5</span>
+                <span class="stack-chip">CSS3</span>
+                <span class="stack-chip">Accessibility</span>
+                <span class="stack-chip">Forms &amp; Tables</span>
+              </div>
+              <div class="project-actions">
+                <a class="project-ext" href="https://github.com/ShreyanshRaaJ/-WebD-Workshop-Assignments" target="_blank" rel="noopener noreferrer">Workshop Repo <span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="project-ext" href="https://github.com/ShreyanshRaaJ/WEB-D-ECE" target="_blank" rel="noopener noreferrer">ECE Lab Repo <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <button class="details-button" type="button" aria-expanded="false" aria-controls="webd-details">
+                <span>Topics Covered</span>
+                <span class="chevron" aria-hidden="true">↓</span>
+              </button>
+              <div id="webd-details" class="detail-panel" hidden>
+                <p><strong>Exercises Completed:</strong> Semantic vs. non-semantic HTML, navigation menus, hyperlinks/multimedia, accessibility patterns, responsive tables (<code>rowspan</code>/<code>colspan</code> timetables), form validation, and a student admission mini-project.</p>
+                <p><strong>Objective:</strong> Build clean markup habits and browser fundamentals before moving into complex web systems.</p>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="journey" class="section" aria-labelledby="journey-title">
+      <section id="blog-preview" class="section" aria-labelledby="blog-title">
         <div class="width">
-          <span class="number">04 / In progress</span>
-          <h2 id="journey-title" class="section-title">Currently Exploring</h2>
-          <p class="copy">The questions and disciplines guiding what I learn next.</p>
-          <div class="journey-grid">
-            <div class="journey-item"><i class="journey-dot"></i><span class="journey-name">Artificial Intelligence</span></div>
-            <div class="journey-item"><i class="journey-dot"></i><span class="journey-name">Machine Learning</span></div>
-            <div class="journey-item"><i class="journey-dot"></i><span class="journey-name">Software Development</span></div>
-            <div class="journey-item"><i class="journey-dot"></i><span class="journey-name">Computer Vision</span></div>
-            <div class="journey-item"><i class="journey-dot"></i><span class="journey-name">Embedded Systems</span></div>
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">04 / Independent Research Publication</span>
+              <h2 id="blog-title" class="section-title">PHARMA INSIDER</h2>
+              <p class="section-copy">Alongside my engineering work, I publish an independent educational research publication examining how pharmaceutical businesses operate — kept distinct from my cybersecurity profile while sharing clean editorial craft.</p>
+            </div>
+            <a class="text-link" href="/blog/">Explore PHARMA INSIDER <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="blog-banner">
+            <div>
+              <div class="blog-brand-row">
+                <span class="pi-badge" aria-hidden="true">PI</span>
+                <div>
+                  <span class="blog-brand-label">PHARMA INSIDER</span>
+                  <span class="blog-brand-sub">Understanding the Business Behind Medicines · /blog/</span>
+                </div>
+              </div>
+              <h3>In-depth pharmaceutical business, financial &amp; operational research.</h3>
+              <p>Exploring corporate case studies, financial analysis, manufacturing operations, API supply chains, market competition, and regulatory developments across global and Indian pharmaceutical companies.</p>
+              <p class="blog-audience"><strong>Written for:</strong> Students, entrepreneurs, business researchers, pharmaceutical professionals, and curious readers. Currently structured as working research outlines pending primary-source verification.</p>
+              <div class="blog-banner-actions">
+                <a class="btn btn-primary" href="/blog/">Explore PHARMA INSIDER <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-secondary" href="/blog/articles/">All Research Outlines</a>
+                <a class="btn btn-secondary" href="/blog/companies/">Company Directory (14)</a>
+              </div>
+            </div>
+
+            <figure class="blog-thumb">
+              <img src="/blog/assets/hero-pharma.png" alt="An unlabelled medicine vial and blister strip beside an open research ledger on a desk" width="198" height="112" loading="lazy" decoding="async">
+              <figcaption>
+                <span>PHARMA INSIDER</span>
+                <span>Independent research</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="blog-articles-grid">
+            <article class="blog-card">
+              <div class="blog-card-meta">
+                <span class="blog-card-cat">Indian Pharmaceutical Industry</span>
+                <span class="blog-card-status">Working outline</span>
+              </div>
+              <h4>The Indian Pharmaceutical Industry: From Generic Drug Manufacturer to Global Healthcare Powerhouse</h4>
+              <p>Examining how Indian pharmaceutical companies built manufacturing scale, global export reach, and a gradual move toward complex generics and specialty medicines.</p>
+              <span class="blog-card-date">Draft outline · Publication date pending</span>
+              <a class="text-link" href="/blog/indian-pharma-from-generics-to-global-healthcare-powerhouse/">Read Article Outline <span class="arrow" aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-card-meta">
+                <span class="blog-card-cat">Company Analysis</span>
+                <span class="blog-card-status">Working outline</span>
+              </div>
+              <h4>Mankind Pharma: Domestic Business and Expansion into Specialty Healthcare</h4>
+              <p>Research plan covering Mankind Pharma's domestic branded formulations, consumer healthcare distribution, and strategic expansion into specialty segments.</p>
+              <span class="blog-card-date">Draft outline · Publication date pending</span>
+              <a class="text-link" href="/blog/mankind-pharma-domestic-business-specialty-healthcare/">Read Article Outline <span class="arrow" aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-card-meta">
+                <span class="blog-card-cat">Global Big Pharma</span>
+                <span class="blog-card-status">Working outline</span>
+              </div>
+              <h4>How Big Pharma Makes Money</h4>
+              <p>Mapping R&amp;D pipelines, patent exclusivity periods, global commercial distribution, and the economic trade-offs behind innovative medicines.</p>
+              <span class="blog-card-date">Draft outline · Publication date pending</span>
+              <a class="text-link" href="/blog/how-big-pharma-makes-money/">Read Article Outline <span class="arrow" aria-hidden="true">→</span></a>
+            </article>
+          </div>
+
+          <div class="case-studies-bar">
+            <div class="case-studies-head">
+              <span>Featured Company Research Profiles (In Progress)</span>
+              <a class="text-link" href="/blog/companies/">Browse all 14 profiles <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="case-studies-strip">
+              <a class="case-study-chip" href="/blog/companies/sun-pharmaceutical-industries/"><strong>Sun Pharma</strong><small>India · Profile</small></a>
+              <a class="case-study-chip" href="/blog/companies/cipla/"><strong>Cipla</strong><small>India · Profile</small></a>
+              <a class="case-study-chip" href="/blog/companies/dr-reddys-laboratories/"><strong>Dr. Reddy's</strong><small>India · Profile</small></a>
+              <a class="case-study-chip" href="/blog/companies/mankind-pharma/"><strong>Mankind Pharma</strong><small>India · Profile</small></a>
+              <a class="case-study-chip" href="/blog/companies/pfizer/"><strong>Pfizer</strong><small>Global · Profile</small></a>
+              <a class="case-study-chip" href="/blog/companies/roche/"><strong>Roche</strong><small>Global · Profile</small></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="learning" class="section" aria-labelledby="learning-title">
+        <div class="width">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">05 / Active Study Track</span>
+              <h2 id="learning-title" class="section-title">Currently Learning</h2>
+              <p class="section-copy">Core areas I am actively strengthening through lab work, coursework, and hands-on programming.</p>
+            </div>
+          </div>
+          <div class="roadmap-grid">
+            <div class="roadmap-item"><span class="roadmap-num">01</span><strong>Linux Command Line &amp; Kali Fundamentals</strong></div>
+            <div class="roadmap-item"><span class="roadmap-num">02</span><strong>Computer Networking &amp; TCP/IP Protocols</strong></div>
+            <div class="roadmap-item"><span class="roadmap-num">03</span><strong>Network Security &amp; Packet Analysis</strong></div>
+            <div class="roadmap-item"><span class="roadmap-num">04</span><strong>C++ &amp; Systems Programming</strong></div>
+            <div class="roadmap-item"><span class="roadmap-num">05</span><strong>Responsible Security Research Fundamentals</strong></div>
           </div>
         </div>
       </section>
@@ -1292,17 +531,24 @@
         <div class="width">
           <div class="contact-box">
             <div>
-              <span class="number">05 / Say hello</span>
-              <h2 id="contact-title" class="section-title">Have an Interesting Idea?</h2>
-              <p class="copy">Let's connect, exchange ideas, and build something meaningful.</p>
+              <span class="section-kicker">06 / Contact</span>
+              <h2 id="contact-title" class="section-title">Open to internships and engineering conversations.</h2>
+              <p class="section-copy">If you are hiring for cybersecurity, networking, or software engineering internships — or want to discuss a technical project — reach out directly via email, GitHub, or LinkedIn.</p>
             </div>
             <div>
               <div class="contact-actions">
-                <a class="contact-link" href="https://github.com/ShreyanshRaaJ" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
-                <a class="contact-link" href="https://www.linkedin.com/in/shreyansh-raj-53aa91435/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="arrow" aria-hidden="true">↗</span></a>
-                <a class="contact-link" href="mailto:shreyanshrjj@gmail.com"><span>Email · shreyanshrjj@gmail.com</span><span class="arrow" aria-hidden="true">↗</span></a>
+                <div class="contact-row">
+                  <a class="contact-link" href="mailto:shreyanshrjj@gmail.com"><span>Email · shreyanshrjj@gmail.com</span><span class="arrow" aria-hidden="true">↗</span></a>
+                  <button id="copy-email" class="copy-btn" type="button" data-email="shreyanshrjj@gmail.com">Copy</button>
+                </div>
+                <div class="contact-row">
+                  <a class="contact-link" href="https://github.com/ShreyanshRaaJ" target="_blank" rel="noopener noreferrer"><span>GitHub · github.com/ShreyanshRaaJ</span><span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+                <div class="contact-row">
+                  <a class="contact-link" href="https://www.linkedin.com/in/shreyansh-raj-53aa91435/" target="_blank" rel="noopener noreferrer"><span>LinkedIn · Shreyansh Raj</span><span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
               </div>
-              <p class="contact-note">Connect with me on GitHub or LinkedIn, or send me an email.</p>
+              <p id="contact-feedback" class="contact-feedback" role="status" aria-live="polite"></p>
             </div>
           </div>
         </div>
@@ -1311,129 +557,17 @@
 
     <footer class="footer">
       <div class="width footer-inner">
-        <span class="footer-credit">Designed &amp; Built by Shreyansh Raj</span>
+        <span class="footer-credit">Shreyansh Raj · B.Tech ECE · Aspiring Security Engineer</span>
         <div class="footer-right">
-          <span class="status">Currently exploring</span>
-          <a href="https://github.com/ShreyanshRaaJ" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/shreyansh-raj-53aa91435/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn ↗</a>
+          <span class="status">Open to internships</span>
+          <a href="/blog/">PHARMA INSIDER ↗</a>
+          <a href="https://github.com/ShreyanshRaaJ" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/shreyansh-raj-53aa91435/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href="mailto:shreyanshrjj@gmail.com">Email ↗</a>
           <button id="back-to-top" class="top-button" type="button">Back to top ↑</button>
         </div>
       </div>
     </footer>
   </div>
-
-  <script>
-    (() => {
-      'use strict';
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      } else {
-        window.addEventListener('load', () => {
-          if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
-        });
-      }
-
-      const menuButton = document.getElementById('menu-button');
-      const mobileNav = document.getElementById('mobile-nav');
-      function closeMenu() {
-        mobileNav.hidden = true;
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Open navigation menu');
-      }
-      menuButton.addEventListener('click', () => {
-        const open = mobileNav.hidden;
-        mobileNav.hidden = !open;
-        menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-      });
-      mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && !mobileNav.hidden) {
-          closeMenu();
-          menuButton.focus();
-        }
-      });
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 820) closeMenu();
-      });
-
-      document.querySelectorAll('.details-button').forEach(button => {
-        button.addEventListener('click', () => {
-          const panel = document.getElementById(button.getAttribute('aria-controls'));
-          if (!panel) return;
-          const opening = panel.hidden;
-          panel.hidden = !opening;
-          button.setAttribute('aria-expanded', String(opening));
-        });
-      });
-
-      const backToTop = document.getElementById('back-to-top');
-      if (backToTop) {
-        backToTop.addEventListener('click', () => {
-          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          document.getElementById('home').scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
-        });
-      }
-
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-        document.querySelectorAll('[data-hairline]').forEach(stage => {
-          const container = stage.closest('article, figure, section') || stage;
-          container.addEventListener('pointermove', event => {
-            const rect = container.getBoundingClientRect();
-            const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2));
-            const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2));
-            stage.style.setProperty('--hx', nx.toFixed(3));
-            stage.style.setProperty('--hy', ny.toFixed(3));
-          });
-          container.addEventListener('pointerleave', () => {
-            stage.style.setProperty('--hx', '0');
-            stage.style.setProperty('--hy', '0');
-          });
-        });
-      }
-
-      const themeToggle = document.getElementById('theme-toggle');
-      const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-      function getStoredTheme() {
-        try {
-          const v = localStorage.getItem('site-theme');
-          return v === 'dark' || v === 'light' ? v : null;
-        } catch {
-          return null;
-        }
-      }
-      function applyTheme(theme, instant) {
-        const isDark = theme === 'dark';
-        if (instant) document.documentElement.classList.add('theme-switching');
-        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', isDark ? '#111613' : '#f4f1e8');
-        if (themeToggle) {
-          themeToggle.setAttribute('aria-pressed', String(isDark));
-          themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-          themeToggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-        }
-        if (instant) {
-          void document.documentElement.offsetHeight;
-          requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching'));
-        }
-      }
-      applyTheme(getStoredTheme() || (themeMedia && themeMedia.matches ? 'dark' : 'light'), false);
-      if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-          try { localStorage.setItem('site-theme', next); } catch {}
-          applyTheme(next, true);
-        });
-      }
-      if (themeMedia && themeMedia.addEventListener) {
-        themeMedia.addEventListener('change', e => {
-          if (!getStoredTheme()) applyTheme(e.matches ? 'dark' : 'light', true);
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
