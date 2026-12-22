@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>(function(){try{var t=localStorage.getItem('site-theme');t=t==='light'?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f4f1e8':'#060809');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=5">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=6">
   <script defer src="/assets/portfolio.js?v=3"></script>
   <script defer src="/assets/universe.js?v=1"></script>
   <script type="application/ld+json">
@@ -112,7 +112,7 @@
             <span class="hero-edu">B.Tech – Electronics and Communication Engineering</span>
             <h1 id="hero-name" class="hero-name">Shreyansh Raj</h1>
             <p class="hero-role">Aspiring Security Engineer | Cybersecurity | Networking | C++</p>
-            <p class="hero-summary">Engineering student building practical foundations in computer networking, network security, Linux, and C++ software development — studying how traffic moves across real networks and building clean, inspectable tools.</p>
+            <p class="hero-summary">Most software is judged by what appears on the screen. I am more interested in what happens underneath — packets crossing a network interface, memory structured in C++, and the boundaries that keep a system observable and resilient.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#projects">View Projects <span class="arrow" aria-hidden="true">→</span></a>
               <a class="btn btn-secondary" href="https://github.com/ShreyanshRaaJ" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
@@ -143,18 +143,18 @@
       <section id="about" class="section" aria-labelledby="about-title">
         <div class="width">
           <span class="kicker">About</span>
-          <h2 id="about-title" class="section-title">Building strong engineering fundamentals.</h2>
+          <h2 id="about-title" class="section-title">Learning systems from the packet and memory layer up.</h2>
           <div class="about-grid">
             <div class="about-prose">
-              <p>I am pursuing a <strong>B.Tech in Electronics and Communication Engineering</strong> with a focus on becoming a Security Engineer. My learning centers on computer networking, TCP/IP fundamentals, Linux and operating systems, and C/C++ software development.</p>
-              <p>To bridge theory and practice, I maintain an isolated local lab on Windows using VMware Workstation Pro and Kali Linux, analyze packet metadata with Wireshark, simulate topologies in Cisco Packet Tracer, and publish hands-on projects on GitHub. I approach security as an engineering learner and builder focused on defensive fundamentals.</p>
+              <p>Studying <strong>Electronics and Communication Engineering</strong> trains you to think in signals, protocols, and physical constraints. That perspective pulled me straight toward computer networking and security engineering — fields where understanding how a system actually communicates matters far more than memorizing checklists.</p>
+              <p>To turn coursework into muscle memory, I run an isolated virtual lab on Windows with VMware Workstation Pro and Kali Linux. Watching live TCP handshakes and DNS queries inside Wireshark, routing multi-node topologies in Cisco Packet Tracer, and writing C and C++ programs keeps my learning anchored in how real machines behave. I am an undergraduate learner and builder focused on defensive fundamentals — transparent about what I have built and disciplined about what I am still mastering.</p>
             </div>
             <div class="about-side">
               <div class="about-visual" aria-hidden="true">
                 <canvas class="about-canvas" data-mini-universe="about-geometry"></canvas>
                 <div class="about-visual-label">
                   <span>Systems Lattice</span>
-                  <span>ECE · Security · C++</span>
+                  <span>ECE · Networking · C++</span>
                 </div>
               </div>
               <dl class="about-facts" aria-label="Background summary">
@@ -163,11 +163,11 @@
                   <dd>B.Tech – Electronics and Communication Engineering · Ghaziabad, India</dd>
                 </div>
                 <div class="about-fact">
-                  <dt>Direction</dt>
-                  <dd>Aspiring Security Engineer — open to internships &amp; entry-level roles</dd>
+                  <dt>Career Direction</dt>
+                  <dd>Aspiring Security Engineer — seeking internships &amp; entry-level engineering roles</dd>
                 </div>
                 <div class="about-fact">
-                  <dt>Local Practice Lab</dt>
+                  <dt>Hands-On Lab</dt>
                   <dd>VMware Workstation Pro · Kali Linux · Wireshark · Cisco Packet Tracer</dd>
                 </div>
               </dl>
@@ -182,46 +182,44 @@
           <div class="section-head">
             <div>
               <span class="kicker">Technical Skills</span>
-              <h2 id="skills-title" class="section-title">Core Technologies &amp; Tools</h2>
+              <h2 id="skills-title" class="section-title">Tools I work with — and why they matter to my learning.</h2>
             </div>
           </div>
           <canvas class="skills-signal-ribbon" data-mini-universe="skills-network" aria-hidden="true"></canvas>
           <div class="skills-grid">
             <div class="skill-group">
               <h3>Programming</h3>
-              <ul class="skill-pills">
-                <li>C</li>
-                <li>C++</li>
-                <li>Python</li>
+              <ul class="skill-entries">
+                <li><strong>C</strong><span>Practicing memory layout, pointers, and foundational systems logic.</span></li>
+                <li><strong>C++</strong><span>Primary language for structured problem solving and performance-conscious code.</span></li>
+                <li><strong>Python</strong><span>Writing local tooling and traffic-dashboard workflows such as NETSCOPE.</span></li>
               </ul>
             </div>
             <div class="skill-group">
               <h3>Networking &amp; Cybersecurity</h3>
-              <ul class="skill-pills">
-                <li>TCP/IP</li>
-                <li>Networking Fundamentals</li>
-                <li>Cisco Packet Tracer</li>
-                <li>Wireshark</li>
+              <ul class="skill-entries">
+                <li><strong>TCP/IP</strong><span>Tracing addressing, packet headers, handshakes, and transport behavior.</span></li>
+                <li><strong>Networking Basics</strong><span>Subnetting, routing logic, and layered host-to-host communication.</span></li>
+                <li><strong>Wireshark</strong><span>Inspecting live packet metadata and protocol mixes on authorized interfaces.</span></li>
+                <li><strong>Packet Tracer</strong><span>Designing and testing simulated network topologies before live deployment.</span></li>
               </ul>
             </div>
             <div class="skill-group">
               <h3>Operating Systems</h3>
-              <ul class="skill-pills">
-                <li>Linux</li>
-                <li>Kali Linux</li>
-                <li>Windows</li>
-                <li>VMware</li>
+              <ul class="skill-entries">
+                <li><strong>Linux</strong><span>Building comfort with the command line, file permissions, and running processes.</span></li>
+                <li><strong>Kali Linux</strong><span>Virtual lab environment for studying defensive security tools responsibly.</span></li>
+                <li><strong>Windows</strong><span>Daily development workstation and read-only Defender Firewall inspection.</span></li>
+                <li><strong>VMware</strong><span>Running isolated virtual machines safely inside VMware Workstation Pro.</span></li>
               </ul>
             </div>
             <div class="skill-group">
               <h3>Development Tools</h3>
-              <ul class="skill-pills">
-                <li>Git</li>
-                <li>GitHub</li>
-                <li>VS Code</li>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
+              <ul class="skill-entries">
+                <li><strong>Git &amp; GitHub</strong><span>Tracking revisions, documenting coursework, and publishing inspectable repos.</span></li>
+                <li><strong>VS Code</strong><span>Primary editor for C++, Python, and static web engineering.</span></li>
+                <li><strong>HTML &amp; CSS</strong><span>Structuring semantic, accessible, framework-free interfaces.</span></li>
+                <li><strong>JavaScript</strong><span>Powering interactive DOM state and native 2D Canvas generative graphics.</span></li>
               </ul>
             </div>
           </div>
@@ -234,8 +232,8 @@
           <div class="section-head">
             <div>
               <span class="kicker">Featured Projects</span>
-              <h2 id="projects-title" class="section-title">Selected Technical Work</h2>
-              <p class="section-lead">Verified projects backed by public GitHub repositories. Open any project for full architecture and implementation notes.</p>
+              <h2 id="projects-title" class="section-title">Work built to test ideas in practice.</h2>
+              <p class="section-lead">Every project below is backed by a public GitHub repository, scoped honestly to what it actually does today.</p>
             </div>
             <a class="text-link" href="https://github.com/ShreyanshRaaJ?tab=repositories" target="_blank" rel="noopener noreferrer">All GitHub repositories <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
@@ -257,21 +255,21 @@
                 </svg>
               </div>
               <h3 class="project-title">NETSCOPE — Network Intelligence</h3>
-              <p class="project-desc">Local network traffic monitoring and packet-analysis dashboard built around Wireshark/TShark for authorized interfaces.</p>
-              <p class="project-problem"><strong>Problem solved:</strong> Organizes raw live packet streams into readable protocol summaries and host insights without retaining payload bytes.</p>
+              <p class="project-desc">A local traffic-analysis dashboard built on top of Wireshark/TShark so host activity and protocol mixes can be read at a glance instead of scrolling through raw packet dumps.</p>
+              <p class="project-problem"><strong>Why it matters:</strong> Separates traffic observability from payload intrusion — inspecting metadata only and reading Windows Defender Firewall state without altering host rules.</p>
               <ul class="project-features">
-                <li>Live packet metadata, protocol summaries, and IP observations</li>
-                <li>Read-only Windows Defender Firewall status visibility</li>
-                <li>Clearly labeled synthetic demo mode for offline exploration</li>
+                <li>Live packet metadata, protocol breakdowns, and IP/host summaries on <code>127.0.0.1:5000</code></li>
+                <li>Read-only Windows Defender Firewall status check alongside capture analytics</li>
+                <li>Explicitly labeled synthetic demo mode for safe offline walkthroughs</li>
               </ul>
               <div class="stack-row" aria-label="Technology stack">
-                <span class="stack-chip">Python</span>
+                <span class="stack-chip">Python 3.10+</span>
                 <span class="stack-chip">Wireshark / TShark</span>
                 <span class="stack-chip">Npcap</span>
-                <span class="stack-chip">Localhost UI</span>
+                <span class="stack-chip">Local Web UI</span>
               </div>
               <div class="project-links">
-                <a class="text-link" href="/projects/netscope/">Project Details <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="text-link" href="/projects/netscope/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
                 <a class="text-link" href="https://github.com/ShreyanshRaaJ/Network-Intelligence" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
               </div>
             </article>
@@ -294,12 +292,12 @@
                 </svg>
               </div>
               <h3 class="project-title">Personal Engineering Portfolio</h3>
-              <p class="project-desc">Zero-dependency static portfolio deployed on GitHub Pages with custom domain DNS, generative Canvas graphics, and technical SEO.</p>
-              <p class="project-problem"><strong>Problem solved:</strong> Delivers a fast, accessible engineering profile on static hosting with zero third-party JavaScript overhead.</p>
+              <p class="project-desc">This site itself — engineered from scratch as a dependency-free static deployment on GitHub Pages with custom DNS, modular CSS tokens, and a custom 2D Canvas dot engine.</p>
+              <p class="project-problem"><strong>Why it matters:</strong> Proves you do not need heavy frameworks or third-party scripts to ship responsive visuals, clean accessibility, and fast page loads.</p>
               <ul class="project-features">
-                <li>Custom 2D Canvas generative dot engine with 5 formations</li>
-                <li>Dedicated static project detail pages and custom 404 fallback</li>
-                <li>Technical SEO with canonicals, JSON-LD, and XML sitemap</li>
+                <li>Five original mathematical particle formations built with typed arrays</li>
+                <li>Dedicated static project pages, light/dark persistence, and custom 404</li>
+                <li>Zero third-party JavaScript, canonical SEO metadata, and XML sitemap</li>
               </ul>
               <div class="stack-row" aria-label="Technology stack">
                 <span class="stack-chip">HTML5</span>
@@ -308,7 +306,7 @@
                 <span class="stack-chip">GitHub Pages</span>
               </div>
               <div class="project-links">
-                <a class="text-link" href="/projects/portfolio-platform/">Project Details <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="text-link" href="/projects/portfolio-platform/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
                 <a class="text-link" href="https://github.com/ShreyanshRaaJ/Portfolio" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
                 <a class="text-link" href="https://shreyanshraj.work/" target="_blank" rel="noopener noreferrer">Live Site <span class="arrow" aria-hidden="true">↗</span></a>
               </div>
@@ -328,19 +326,19 @@
                 </svg>
               </div>
               <h3 class="project-title">KUKKDU-KU — Restaurant Website</h3>
-              <p class="project-desc">Single-page restaurant website concept built with pure HTML and CSS to practice visual layout structure and brand presentation.</p>
-              <p class="project-problem"><strong>Problem solved:</strong> Translates a food brand brief into a self-contained, dependency-free semantic webpage.</p>
+              <p class="project-desc">An early single-page restaurant concept written in pure HTML and CSS to practice visual pacing, menu structure, and brand layout without relying on UI templates.</p>
+              <p class="project-problem"><strong>What I learned:</strong> How raw CSS spacing, contrast, and section rhythm carry a brand page before adding any JavaScript or component libraries.</p>
               <ul class="project-features">
-                <li>Clean single-page section hierarchy without frameworks</li>
-                <li>Custom food-focused visual styling and typography</li>
-                <li>Source code published on GitHub for review</li>
+                <li>Self-contained single-page markup with clean visual hierarchy</li>
+                <li>Hand-written CSS layout and food-focused presentation</li>
+                <li>Preserved openly on GitHub as an early front-end milestone</li>
               </ul>
               <div class="stack-row" aria-label="Technology stack">
                 <span class="stack-chip">HTML5</span>
                 <span class="stack-chip">CSS3</span>
               </div>
               <div class="project-links">
-                <a class="text-link" href="/projects/kukkdu-ku/">Project Details <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="text-link" href="/projects/kukkdu-ku/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
                 <a class="text-link" href="https://github.com/ShreyanshRaaJ/Biriyani_Project" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
               </div>
             </article>
@@ -360,12 +358,12 @@
                 </svg>
               </div>
               <h3 class="project-title">Web Development Lab &amp; Assignments</h3>
-              <p class="project-desc">18 structured workshop exercises and ECE lab experiments covering core HTML5 semantics, forms, validation, and accessibility.</p>
-              <p class="project-problem"><strong>Problem solved:</strong> Builds disciplined markup, form handling, and accessibility habits through progressive hands-on labs.</p>
+              <p class="project-desc">Eighteen incremental workshop assignments and ECE lab exercises built to drill semantic HTML, accessible forms, complex tables, and native browser validation.</p>
+              <p class="project-problem"><strong>What I learned:</strong> Good web engineering starts with native browser semantics — labels, fieldsets, landmarks, and validation — before reaching for scripts.</p>
               <ul class="project-features">
-                <li>Semantic markup, navigation, and accessibility exercises</li>
-                <li>Complex responsive tables and form validation mini-project</li>
-                <li>Clean, standalone HTML/CSS coursework repositories</li>
+                <li>18 progressive modules culminating in a student admission form mini-project</li>
+                <li>Hands-on drills in accessibility, navigation, and responsive tables</li>
+                <li>Published across two clean, inspectable coursework repositories</li>
               </ul>
               <div class="stack-row" aria-label="Technology stack">
                 <span class="stack-chip">HTML5</span>
@@ -373,7 +371,7 @@
                 <span class="stack-chip">Accessibility</span>
               </div>
               <div class="project-links">
-                <a class="text-link" href="/projects/web-development-lab/">Project Details <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="text-link" href="/projects/web-development-lab/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
                 <a class="text-link" href="https://github.com/ShreyanshRaaJ/-WebD-Workshop-Assignments" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
               </div>
             </article>
@@ -386,8 +384,8 @@
         <div class="width contact-grid">
           <div>
             <span class="kicker">Contact</span>
-            <h2 id="contact-title" class="section-title">Get in Touch</h2>
-            <p class="section-lead">Open to internships, technical collaborations, and entry-level opportunities in cybersecurity, networking, and software development.</p>
+            <h2 id="contact-title" class="section-title">Let's talk systems, security, or internships.</h2>
+            <p class="section-lead">If your team is hiring an undergraduate intern who cares about networking fundamentals, C++, and clean execution — or if you want to compare notes on a project — reach out directly.</p>
           </div>
           <div>
             <div class="contact-list">

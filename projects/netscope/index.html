@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>(function(){try{var t=localStorage.getItem('site-theme');t=t==='light'?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f4f1e8':'#060809');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=5">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=6">
   <script defer src="/assets/portfolio.js?v=3"></script>
 </head>
 <body>
@@ -80,24 +80,23 @@
       <div class="detail-layout">
         <div>
           <section class="detail-section">
-            <h2>Problem Being Solved &amp; Objective</h2>
-            <p>Raw packet capture streams are dense and difficult to interpret quickly during networking coursework and host diagnostics. NETSCOPE provides a structured local dashboard that turns packet metadata into clear protocol breakdowns, IP observations, and traffic summaries without capturing or storing payload contents.</p>
+            <h2>What Inspired NETSCOPE</h2>
+            <p>Wireshark is unmatched for inspecting individual frames, yet watching thousands of lines scroll past in a local lab makes it surprisingly hard to read the bigger picture — which protocols dominate an interface, which hosts are talking most frequently, and what local firewall posture is active. NETSCOPE was built to turn raw packet capture into a calm, readable local dashboard running at <code>http://127.0.0.1:5000</code>.</p>
           </section>
 
           <section class="detail-section">
-            <h2>Key Features</h2>
+            <h2>How It Works &amp; What It Actually Does</h2>
             <ul>
-              <li>Displays live packet metadata, protocol summaries, and traffic statistics from authorized local interfaces.</li>
-              <li>Provides IP analysis and host observations from captured traffic streams.</li>
-              <li>Includes structured packet exploration and analytics views running locally at <code>http://127.0.0.1:5000</code>.</li>
-              <li>Shows local Windows Defender Firewall status strictly as read-only host information.</li>
-              <li>Offers clearly labeled synthetic demo data so the interface can be explored without running live captures.</li>
+              <li><strong>Live capture wrapper:</strong> Connects to locally installed Wireshark/TShark and Npcap on Windows to parse packet metadata from interfaces you are authorized to inspect.</li>
+              <li><strong>Protocol &amp; IP analytics:</strong> Summarizes traffic mix, active endpoints, and host observations in structured dashboard views rather than raw hex dumps.</li>
+              <li><strong>Read-only host visibility:</strong> Surfaces local Windows Defender Firewall status strictly for awareness without changing system policy.</li>
+              <li><strong>Synthetic demo mode:</strong> Provides clearly labeled sample traffic so anyone reviewing the UI can explore every view without running a live capture.</li>
             </ul>
           </section>
 
           <section class="detail-section">
-            <h2>Implementation &amp; Environment</h2>
-            <p>Designed to run locally on Windows with Python 3.10+ and Wireshark/TShark with Npcap installed. The public <code>Network-Intelligence</code> repository preserves the academic deliverables: the complete project report, sample output screenshots, classroom work, and source-code documentation PDF.</p>
+            <h2>What I Learned Building It</h2>
+            <p>Designing the responsible-use boundaries taught me as much as the packet parsing itself. Choosing to analyze packet metadata without retaining payload bytes, keeping firewall access strictly read-only, and explicitly excluding interception, decryption, spoofing, or MITM behavior forced me to treat safety and scope as core architectural constraints rather than afterthoughts. The public <code>Network-Intelligence</code> repository documents the complete project report, sample outputs, classroom work, and source documentation.</p>
           </section>
 
           <section class="detail-section">

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>(function(){try{var t=localStorage.getItem('site-theme');t=t==='light'?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f4f1e8':'#060809');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=5">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=6">
   <script defer src="/assets/portfolio.js?v=3"></script>
 </head>
 <body>
@@ -79,23 +79,22 @@
       <div class="detail-layout">
         <div>
           <section class="detail-section">
-            <h2>Problem Being Solved &amp; Objective</h2>
-            <p>Delivering a fast, accessible, and maintainable personal engineering portfolio on static hosting with a custom domain — without server maintenance, bloated JS frameworks, or third-party script dependencies.</p>
+            <h2>What Inspired This Rebuild</h2>
+            <p>My first portfolio started as an exported template weighed down by tangled inline styles, third-party script dependencies, and bloated markup. Rebuilding <code>shreyanshraj.work</code> from scratch became a practical systems exercise: ship a distinctive, responsive engineering site on static GitHub Pages hosting with zero runtime frameworks and zero third-party JavaScript.</p>
           </section>
 
           <section class="detail-section">
-            <h2>Architecture &amp; Key Features</h2>
+            <h2>How It Works</h2>
             <ul>
-              <li><strong>Zero third-party JavaScript:</strong> Built with semantic HTML5, CSS custom properties, and lean vanilla JS for fast initial paint and minimal attack surface.</li>
-              <li><strong>Theme persistence:</strong> No-flash light and dark mode persisted in <code>localStorage</code> with system preference fallback.</li>
-              <li><strong>Dedicated static routes:</strong> Individual directory-based <code>index.html</code> pages for each technical project plus a branded <code>404.html</code>.</li>
-              <li><strong>Technical SEO:</strong> Canonical links, Open Graph and Twitter metadata, JSON-LD <code>Person</code>/<code>WebSite</code> structured data, <code>robots.txt</code>, and XML <code>sitemap.xml</code>.</li>
+              <li><strong>Custom 2D Canvas dot engine:</strong> Five original mathematical formations driven by <code>Float32Array</code> buffers, clamped DPR, <code>IntersectionObserver</code> off-screen pausing, hidden-tab throttling, and <code>prefers-reduced-motion</code> static rendering.</li>
+              <li><strong>Single-source CSS tokens:</strong> Deep obsidian default palette with an instant, flicker-free light-mode toggle persisted in <code>localStorage</code>.</li>
+              <li><strong>Static routing &amp; SEO hygiene:</strong> Dedicated directory routes for every project case study, custom <code>404.html</code>, canonical URLs, JSON-LD schema, <code>robots.txt</code>, and an XML sitemap.</li>
             </ul>
           </section>
 
           <section class="detail-section">
-            <h2>Technical Challenges Addressed</h2>
-            <p>Refactored legacy exported markup with heavy inline overrides into a clean single-source token stylesheet, eliminated horizontal overflow across desktop and mobile viewports, and kept static GitHub Pages routes clean and reliable.</p>
+            <h2>What I Learned</h2>
+            <p>Owning the full stack of a static site — from custom domain DNS (<code>CNAME</code>) and cache-busting to eliminating <code>100vw</code> scrollbar overflow and third-party CDN scripts — showed how much faster and easier to reason about software becomes when every byte on the page has a clear job.</p>
           </section>
         </div>
 

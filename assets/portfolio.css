@@ -648,45 +648,52 @@ a:hover > .arrow,
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
 }
 
 .skill-group {
-  padding-top: 18px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 
 .skill-group h3 {
   margin: 0 0 16px;
   color: var(--ink);
-  font: 500 20px/1.25 var(--serif);
+  font: 500 21px/1.25 var(--serif);
 }
 
-.skill-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.skill-entries {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: grid;
+  gap: 12px;
 }
 
-.skill-pills li {
-  padding: 6px 11px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: var(--surface);
-  color: var(--secondary);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.3;
-  transition: border-color 150ms ease, color 150ms ease;
+.skill-entries li {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
 }
 
-.skill-pills li:hover {
-  border-color: var(--line-strong);
+.skill-entries li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.skill-entries strong {
   color: var(--ink);
+  font: 500 13px/1.4 var(--mono);
+}
+
+.skill-entries span {
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 /* Section 4: Featured Projects + Small Custom Animated Visual Details */
@@ -1092,7 +1099,7 @@ a:hover > .arrow,
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
   .about-grid,
   .contact-grid,
@@ -1158,6 +1165,10 @@ a:hover > .arrow,
   .skills-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+  }
+  .skill-entries li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
   }
   .project-card {
     padding: 22px;
