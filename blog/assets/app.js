@@ -12,6 +12,22 @@
   const path = window.location.pathname.replace(/\/+$/, '') || '/blog';
   const pagePath = path === '/blog' ? '/blog/' : path + '/';
   const activeFor = href => pagePath === href || (href === '/blog/categories/' && pagePath.startsWith('/blog/category/')) || (href === '/blog/companies/' && pagePath.startsWith('/blog/companies/')) ? ' aria-current="page"' : '';
+  const THEME_KEY = 'site-theme';
+  const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function getStoredTheme() { try { const v = localStorage.getItem(THEME_KEY); return v === 'dark' || v === 'light' ? v : null; } catch { return null; } }
+  function resolveTheme() { return getStoredTheme() || (themeMedia && themeMedia.matches ? 'dark' : 'light'); }
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? '#111613' : '#f4f1e8');
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  }
+  applyTheme(resolveTheme());
 
   function header() {
     const nav = [
@@ -20,7 +36,8 @@
     ];
     const navHtml = nav.map(([href, label]) => '<a href="' + href + '"' + activeFor(href) + '>' + label + '</a>').join('');
     const form = '<form class="search-form" action="/blog/search/" method="get" role="search"><label class="visually-hidden" for="site-search">Search articles and companies</label><input id="site-search" type="search" name="q" placeholder="Search research" required><button type="submit" aria-label="Search">⌕</button></form>';
-    return '<a class="skip-link" href="#main-content">Skip to content</a><header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="/blog/" aria-label="PHARMA INSIDER home"><span class="brand-mark" aria-hidden="true">PI</span><span class="brand-copy"><span class="brand-name">PHARMA INSIDER</span><span class="brand-tag">Understanding the Business Behind Medicines.</span></span></a><nav class="primary-nav" aria-label="Primary navigation">' + navHtml + '</nav>' + form + '<a class="portfolio-link" href="/" aria-label="Return to Shreyansh Raj portfolio">Portfolio ↗</a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-panel"><span></span><span></span><span></span></button></div><div class="wrap mobile-panel" id="mobile-panel" hidden><nav aria-label="Mobile navigation">' + navHtml + '<a class="portfolio-link" href="/">Back to portfolio ↗</a></nav>' + form.replaceAll('site-search','mobile-site-search') + '</div></header>';
+    const themeBtn = '<button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>';
+    return '<a class="skip-link" href="#main-content">Skip to content</a><header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="/blog/" aria-label="PHARMA INSIDER home"><span class="brand-mark" aria-hidden="true">PI</span><span class="brand-copy"><span class="brand-name">PHARMA INSIDER</span><span class="brand-tag">Understanding the Business Behind Medicines.</span></span></a><nav class="primary-nav" aria-label="Primary navigation">' + navHtml + '</nav>' + form + '<a class="portfolio-link" href="/" aria-label="Return to Shreyansh Raj portfolio">Portfolio ↗</a><div class="topbar-controls">' + themeBtn + '<button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-panel"><span></span><span></span><span></span></button></div></div><div class="wrap mobile-panel" id="mobile-panel" hidden><nav aria-label="Mobile navigation">' + navHtml + '<a class="portfolio-link" href="/">Back to portfolio ↗</a></nav>' + form.replaceAll('site-search','mobile-site-search') + '</div></header>';
   }
   function footer() {
     return '<footer class="footer"><div class="wrap footer-inner"><div><div class="footer-brand">PHARMA INSIDER</div><p class="footer-note">Research · Analyse · Understand</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="/blog/articles/">Articles</a><a href="/blog/companies/">Companies</a><a href="/blog/sources/">Research sources</a><a href="/blog/about/">About</a><a href="/">Portfolio ↗</a></nav><span class="footer-credit">Independent educational research publication</span></div></footer>';
@@ -91,6 +108,15 @@
     return breadcrumb([{label:'Home',href:'/blog/'},{label:'Search'}]) + listPageIntro('Search the publication', 'Search research', 'Search working article outlines and company research profiles.') + '<form class="search-page-form" action="/blog/search/" method="get"><label class="visually-hidden" for="page-search">Search articles and companies</label><input class="filter-input" id="page-search" name="q" type="search" value="' + e(query) + '" placeholder="Try APIs, financial analysis or a company name" required><button class="button button-primary" type="submit">Search</button></form>' + (q ? '<section class="section"><p class="search-label">Article drafts (' + foundArticles.length + ')</p>' + (foundArticles.length ? '<div class="grid grid-two">' + foundArticles.map(articleCard).join('') + '</div>' : '<p class="empty-state">No article draft matched that search.</p>') + '<p class="search-label" style="margin-top:28px">Company profiles (' + foundCompanies.length + ')</p>' + (foundCompanies.length ? '<div class="grid grid-two">' + foundCompanies.map(companyCard).join('') + '</div>' : '<p class="empty-state">No company profile matched that search.</p>') + '</section>' : '<p class="status-note">Enter a topic, article title or company name to search the current research plans.</p>');
   }
   function setup() {
+    applyTheme(resolveTheme());
+    document.querySelectorAll('.theme-toggle').forEach(btn => btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      applyTheme(next);
+    }));
+    if (themeMedia && themeMedia.addEventListener) {
+      themeMedia.addEventListener('change', event => { if (!getStoredTheme()) applyTheme(event.matches ? 'dark' : 'light'); });
+    }
     const progress = document.getElementById('reading-progress');
     if (progress) {
       const updateProgress = () => {

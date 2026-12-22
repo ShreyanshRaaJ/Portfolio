@@ -7,6 +7,7 @@
   <title>Shreyansh Raj — Portfolio | shreyanshraj.work</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <script>(function(){try{var t=localStorage.getItem('site-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#111613':'#f4f1e8');}catch(e){}})();</script>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <style>
     :root{--bg:#08090d;--surface:#111520;--line:#292e3b;--ink:#f4f6fb;--muted:#a4adbd;--violet:#a88bff;--cyan:#6be3eb}
@@ -27,6 +28,7 @@
     @media(max-width:620px){.width{width:min(100% - 36px,1180px)}.hero{padding-block:72px 42px}.hero-name{font-size:clamp(55px,13vw,80px)}.hero-description{font-size:16px}.orb-stage{height:300px}.orb-caption{bottom:0}.section{padding-block:70px}.about-layout,.contact-box,.projects-grid{grid-template-columns:1fr}.signal-panel{height:230px}.skills-grid{gap:10px}.skill{min-height:125px;padding:17px}.journey-grid{grid-template-columns:repeat(2,1fr)}.project-desc{min-height:0}.contact-box{padding:27px}.footer-inner{align-items:flex-start}.footer-right{width:100%;justify-content:space-between}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   :root {
+  color-scheme: light;
   --portfolio-paper: #f4f1e8;
   --portfolio-surface: #fbfaf6;
   --portfolio-raised: #ebe7dc;
@@ -38,8 +40,25 @@
   --portfolio-green-deep: #103d2f;
   --portfolio-green-soft: #e4ebe3;
   --portfolio-white: #fffdf8;
+  --portfolio-on-green: #fffdf8;
   --portfolio-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --portfolio-sans: "Instrument Sans", "Segoe UI", sans-serif;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --portfolio-paper: #111613;
+  --portfolio-surface: #18201c;
+  --portfolio-raised: #202a24;
+  --portfolio-ink: #eef1eb;
+  --portfolio-secondary: #c7cfc8;
+  --portfolio-muted: #93a097;
+  --portfolio-line: #2a3630;
+  --portfolio-green: #58be90;
+  --portfolio-green-deep: #78d4a9;
+  --portfolio-green-soft: #172720;
+  --portfolio-white: #fffdf8;
+  --portfolio-on-green: #0a1711;
 }
 
 html {
@@ -50,6 +69,7 @@ body[data-template-id="__page-root"] {
   background: var(--portfolio-paper) !important;
   color: var(--portfolio-ink) !important;
   font-family: var(--portfolio-sans);
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 body[data-template-id="__page-root"] :focus-visible {
@@ -89,14 +109,65 @@ body[data-template-id="__page-root"] :focus-visible {
   letter-spacing: 0;
 }
 
+.brand [data-template-id="wordmark"] {
+  color: var(--portfolio-ink) !important;
+  font-family: var(--portfolio-serif);
+  font-weight: 600 !important;
+}
+
 .brand-mark {
   width: 36px;
   height: 36px;
   border: 1px solid var(--portfolio-green) !important;
   border-radius: 4px;
   background: var(--portfolio-green) !important;
-  color: var(--portfolio-white) !important;
+  color: var(--portfolio-on-green) !important;
   font: 500 13px/1 "IBM Plex Mono", Consolas, monospace;
+}
+
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 6px;
+  background: var(--portfolio-surface);
+  color: var(--portfolio-ink);
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--portfolio-green);
+  color: var(--portfolio-green);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
 }
 
 .nav {
@@ -229,7 +300,7 @@ section {
 
 .primary {
   background: var(--portfolio-green) !important;
-  color: var(--portfolio-white) !important;
+  color: var(--portfolio-on-green) !important;
 }
 
 .primary:hover {
@@ -461,6 +532,8 @@ section {
   border: 1px solid var(--portfolio-green);
   border-radius: 8px;
   background: var(--portfolio-surface);
+  color: var(--portfolio-green);
+  font: 500 22px/1 var(--portfolio-serif);
   box-shadow: none;
   transform: none;
 }
@@ -605,7 +678,7 @@ section {
   min-height: 48px;
   padding: 12px 0;
   border: 0;
-  border-bottom: 1px solid #bdcbbd;
+  border-bottom: 1px solid var(--portfolio-line);
   border-radius: 0;
   background: transparent !important;
   color: var(--portfolio-ink) !important;
@@ -634,6 +707,7 @@ section {
 .footer {
   padding: 24px 0 32px;
   border-top: 1px solid var(--portfolio-line);
+  background: var(--portfolio-paper) !important;
 }
 
 .footer-credit {
@@ -645,8 +719,16 @@ section {
   gap: 20px;
 }
 
+.footer-right a {
+  color: var(--portfolio-muted) !important;
+}
+
+.footer-right a:hover {
+  color: var(--portfolio-green) !important;
+}
+
 .status {
-  color: var(--portfolio-muted);
+  color: var(--portfolio-muted) !important;
   font: 400 12px/1.4 var(--portfolio-sans);
 }
 
@@ -657,8 +739,8 @@ section {
 .top-button {
   border: 1px solid var(--portfolio-line);
   border-radius: 6px;
-  background: var(--portfolio-surface);
-  color: var(--portfolio-ink);
+  background: var(--portfolio-surface) !important;
+  color: var(--portfolio-ink) !important;
   padding: 10px 12px;
   cursor: pointer;
   font-size: 13px;
@@ -666,7 +748,7 @@ section {
 
 .top-button:hover {
   border-color: var(--portfolio-green);
-  color: var(--portfolio-green);
+  color: var(--portfolio-green) !important;
 }
 
 .project-link {
@@ -856,7 +938,7 @@ section {
    <header data-template-id="site-header" class="canva-header header" style="background: rgba(8, 9, 13, 0.91);">
     <div class="width header-inner"><a href="#home" class="brand"><span class="brand-mark" aria-hidden="true">SR</span><span data-template-id="wordmark" class="canva-text" style="color: rgb(244, 246, 251); font-weight: 700; font-style: normal; font-size: 16px;">Shreyansh Raj</span></a>
      <nav class="nav" aria-label="Primary navigation"><a data-template-id="nav-home" class="canva-link" href="#home" style="color: rgb(186, 194, 208); font-weight: 400; font-style: normal; font-size: 16px;">Home</a><a data-template-id="nav-about" class="canva-link" href="#about" style="color: rgb(186, 194, 208); font-weight: 400; font-style: normal; font-size: 16px;">About</a><a data-template-id="nav-skills" class="canva-link" href="#skills" style="color: rgb(186, 194, 208); font-weight: 400; font-style: normal; font-size: 16px;">Skills</a><a data-template-id="nav-projects" class="canva-link" href="#projects" style="color: rgb(186, 194, 208); font-weight: 400; font-style: normal; font-size: 16px;">Projects</a><a data-template-id="nav-contact" class="canva-link" href="#contact" style="color: rgb(186, 194, 208); font-weight: 400; font-style: normal; font-size: 16px;">Contact</a><a data-template-id="nav-pharma-insider" class="canva-link" href="/blog/">PHARMA INSIDER</a>
-     </nav><button id="menu-button" class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i><i></i></button>
+     </nav><div class="header-controls"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button><button id="menu-button" class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i><i></i></button></div>
     </div>
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden=""><a data-template-id="mobile-home" class="canva-link" href="#home" style="color: rgb(186, 194, 208); font-weight: 400; font-style: normal; font-size: 16px;">Home</a><a data-template-id="mobile-about" class="canva-link" href="#about" style="color: rgb(186, 194, 208); font-weight: 400; font-style: normal; font-size: 16px;">About</a><a data-template-id="mobile-skills" class="canva-link" href="#skills" style="color: rgb(186, 194, 208); font-weight: 400; font-style: normal; font-size: 16px;">Skills</a><a data-template-id="mobile-projects" class="canva-link" href="#projects" style="color: rgb(186, 194, 208); font-weight: 400; font-style: normal; font-size: 16px;">Projects</a><a data-template-id="mobile-contact" class="canva-link" href="#contact" style="color: rgb(186, 194, 208); font-weight: 400; font-style: normal; font-size: 16px;">Contact</a><a data-template-id="mobile-pharma-insider" class="canva-link" href="/blog/">PHARMA INSIDER</a>
     </nav>
@@ -1067,8 +1149,35 @@ section {
   document.querySelector('[data-template-id="back-to-top"]').addEventListener('click',()=>document.getElementById('home').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
   if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const hero=document.querySelector('.hero'),stage=document.querySelector('.orb-stage');
-    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();stage.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*13+'px');stage.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*13+'px')});
-    hero.addEventListener('pointerleave',()=>{stage.style.setProperty('--px','0px');stage.style.setProperty('--py','0px')});
+    if(hero&&stage){
+      hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();stage.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*13+'px');stage.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*13+'px')});
+      hero.addEventListener('pointerleave',()=>{stage.style.setProperty('--px','0px');stage.style.setProperty('--py','0px')});
+    }
+  }
+  const themeToggle=document.getElementById('theme-toggle');
+  const themeMedia=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  function getStoredTheme(){try{const v=localStorage.getItem('site-theme');return v==='dark'||v==='light'?v:null}catch{return null}}
+  function applyTheme(t){
+    const isDark=t==='dark';
+    document.documentElement.dataset.theme=isDark?'dark':'light';
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute('content',isDark?'#111613':'#f4f1e8');
+    if(themeToggle){
+      themeToggle.setAttribute('aria-pressed',String(isDark));
+      themeToggle.setAttribute('aria-label',isDark?'Switch to light mode':'Switch to dark mode');
+      themeToggle.setAttribute('title',isDark?'Switch to light mode':'Switch to dark mode');
+    }
+  }
+  applyTheme(getStoredTheme()||(themeMedia&&themeMedia.matches?'dark':'light'));
+  if(themeToggle){
+    themeToggle.addEventListener('click',()=>{
+      const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+      try{localStorage.setItem('site-theme',next)}catch{}
+      applyTheme(next);
+    });
+  }
+  if(themeMedia&&themeMedia.addEventListener){
+    themeMedia.addEventListener('change',e=>{if(!getStoredTheme())applyTheme(e.matches?'dark':'light')});
   }
 </script>
 
