@@ -16,8 +16,9 @@
   const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   function getStoredTheme() { try { const v = localStorage.getItem(THEME_KEY); return v === 'dark' || v === 'light' ? v : null; } catch { return null; } }
   function resolveTheme() { return getStoredTheme() || (themeMedia && themeMedia.matches ? 'dark' : 'light'); }
-  function applyTheme(theme) {
+  function applyTheme(theme, instant = false) {
     const isDark = theme === 'dark';
+    if (instant) document.documentElement.classList.add('theme-switching');
     document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', isDark ? '#111613' : '#f4f1e8');
@@ -26,8 +27,16 @@
       btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
       btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     });
+    if (instant) {
+      void document.documentElement.offsetHeight;
+      requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching'));
+    }
   }
   applyTheme(resolveTheme());
+
+  function hairlineEditorialFigure() {
+    return '<div class="hairline-stage" data-hairline aria-hidden="true"><svg class="hairline-svg" viewBox="0 0 220 160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g class="hairline-layer" data-depth="1" opacity="0.34"><polygon points="110,126 196,86 110,46 24,86" stroke-width="1"/><line x1="67" y1="66" x2="153" y2="106" stroke-width="0.75" stroke-dasharray="3 4"/><line x1="153" y1="66" x2="67" y2="106" stroke-width="0.75" stroke-dasharray="3 4"/></g><g class="hairline-layer" data-depth="2" opacity="0.65"><polygon points="110,104 184,70 110,36 36,70" stroke-width="1.15"/><polyline points="36,70 36,78 110,112 184,78 184,70" stroke-width="1"/><line x1="78" y1="62" x2="132" y2="87" stroke-width="0.9"/><line x1="90" y1="54" x2="144" y2="79" stroke-width="0.9"/></g><g class="hairline-layer" data-depth="3"><polygon points="110,80 172,51 110,22 48,51" stroke-width="1.4"/><polyline points="48,51 48,58 110,87 172,58 172,51" stroke-width="1.2"/><circle cx="110" cy="51" r="4.5" stroke-width="1.4"/><circle cx="88" cy="45" r="2.2" fill="currentColor" stroke="none"/><circle cx="132" cy="57" r="2.2" fill="currentColor" stroke="none"/><line x1="90" y1="45.6" x2="105.6" y2="49.8" stroke-width="1.1"/><line x1="114.4" y1="52.2" x2="130" y2="56.4" stroke-width="1.1"/></g></svg></div>';
+  }
 
   function header() {
     const nav = [
@@ -35,7 +44,8 @@
       ['/blog/companies/', 'Companies'], ['/blog/about/', 'About'], ['/blog/sources/', 'Research Sources']
     ];
     const navHtml = nav.map(([href, label]) => '<a href="' + href + '"' + activeFor(href) + '>' + label + '</a>').join('');
-    const form = '<form class="search-form" action="/blog/search/" method="get" role="search"><label class="visually-hidden" for="site-search">Search articles and companies</label><input id="site-search" type="search" name="q" placeholder="Search research" required><button type="submit" aria-label="Search">⌕</button></form>';
+    const searchIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+    const form = '<form class="search-form" action="/blog/search/" method="get" role="search"><label class="visually-hidden" for="site-search">Search articles and companies</label><input id="site-search" type="search" name="q" placeholder="Search research" required><button type="submit" aria-label="Search">' + searchIcon + '</button></form>';
     const themeBtn = '<button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>';
     return '<a class="skip-link" href="#main-content">Skip to content</a><header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="/blog/" aria-label="PHARMA INSIDER home"><span class="brand-mark" aria-hidden="true">PI</span><span class="brand-copy"><span class="brand-name">PHARMA INSIDER</span><span class="brand-tag">Understanding the Business Behind Medicines.</span></span></a><nav class="primary-nav" aria-label="Primary navigation">' + navHtml + '</nav>' + form + '<a class="portfolio-link" href="/" aria-label="Return to Shreyansh Raj portfolio">Portfolio ↗</a><div class="topbar-controls">' + themeBtn + '<button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-panel"><span></span><span></span><span></span></button></div></div><div class="wrap mobile-panel" id="mobile-panel" hidden><nav aria-label="Mobile navigation">' + navHtml + '<a class="portfolio-link" href="/">Back to portfolio ↗</a></nav>' + form.replaceAll('site-search','mobile-site-search') + '</div></header>';
   }
@@ -47,14 +57,14 @@
   function draftTag() { return '<span class="tag tag-draft">Draft · Research outline</span>'; }
   function articleCard(article) {
     const category = data.categories.find(item => item.slug === article.categories[0]);
-    return '<article class="card article-card" data-search-item><div class="card-top"><span class="tag">' + e(category ? category.title : 'Research') + '</span>' + draftTag() + '</div><h3>' + e(article.title) + '</h3><p class="card-copy">' + e(article.summary) + '</p><div class="card-footer"><span>Working outline</span><span aria-hidden="true">·</span><span>No verified figures or publication date</span></div><a class="card-link" href="' + articleHref(article) + '">View draft structure <span aria-hidden="true">→</span></a></article>';
+    return '<article class="card article-card" data-search-item><div class="card-top"><span class="tag">' + e(category ? category.title : 'Research') + '</span>' + draftTag() + '</div><h3>' + e(article.title) + '</h3><p class="card-copy">' + e(article.summary) + '</p><div class="card-footer"><span>Working outline</span><span aria-hidden="true">·</span><span>No verified figures or publication date</span></div><a class="card-link" href="' + articleHref(article) + '">View draft structure <span class="arrow" aria-hidden="true">→</span></a></article>';
   }
   function companyCard(company) {
-    return '<a class="card company-card" data-search-item href="' + companyHref(company) + '"><div class="card-top"><span class="tag">' + e(company.market) + '</span><span class="company-market">Research profile</span></div><h3>' + e(company.name) + '</h3><p class="card-copy">' + e(company.angle) + '</p><span class="card-link">Open research profile <span aria-hidden="true">→</span></span></a>';
+    return '<a class="card company-card" data-search-item href="' + companyHref(company) + '"><div class="card-top"><span class="tag">' + e(company.market) + '</span><span class="company-market">Research profile</span></div><h3>' + e(company.name) + '</h3><p class="card-copy">' + e(company.angle) + '</p><span class="card-link">Open research profile <span class="arrow" aria-hidden="true">→</span></span></a>';
   }
   function categoryCard(category) {
     const count = data.articles.filter(article => article.categories.includes(category.slug)).length;
-    return '<a class="category-card" href="' + categoryHref(category) + '"><strong>' + e(category.title) + '</strong><span>' + count + (count === 1 ? ' draft planned' : ' drafts planned') + ' →</span></a>';
+    return '<a class="category-card" href="' + categoryHref(category) + '"><strong>' + e(category.title) + '</strong><span>' + count + (count === 1 ? ' draft planned' : ' drafts planned') + ' <span class="arrow" aria-hidden="true">→</span></span></a>';
   }
   function sectionHead(kicker, title, copy, more) {
     return '<div class="section-head"><div><p class="section-kicker">' + e(kicker) + '</p><h2 class="section-title">' + e(title) + '</h2>' + (copy ? '<p class="section-copy">' + e(copy) + '</p>' : '') + '</div>' + (more || '') + '</div>';
@@ -62,7 +72,7 @@
   function homePage() {
     const featured = ['indian-pharma-from-generics-to-global-healthcare-powerhouse','mankind-pharma-domestic-business-specialty-healthcare','how-big-pharma-makes-money'].map(slug => data.articles.find(a => a.slug === slug)).filter(Boolean);
     const companyPicks = data.companies.slice(0, 8);
-    return '<section class="hero"><div class="hero-grid"><div class="hero-copy-block"><span class="eyebrow">Independent pharmaceutical industry research</span><h1>Understanding the Business Behind Medicines.</h1><p class="hero-copy">Exploring the global pharmaceutical industry through business strategy, financial analysis, operational insights and industry research.</p><div class="hero-actions"><a class="button button-primary" href="/blog/categories/">Explore Research <span aria-hidden="true">→</span></a><a class="button button-secondary" href="/blog/articles/">Browse Articles</a></div></div><figure class="hero-visual"><img src="/blog/assets/hero-pharma.png" alt="An unlabelled medicine vial and blister strip beside an open ledger on a pale research desk" width="198" height="112" fetchpriority="high"><figcaption><span>PHARMA INSIDER</span><span>Editorial research</span></figcaption></figure></div></section><div class="promise" aria-label="Editorial principles"><div class="promise-item"><span class="promise-number">01</span><strong>Research</strong></div><div class="promise-item"><span class="promise-number">02</span><strong>Analyse</strong></div><div class="promise-item"><span class="promise-number">03</span><strong>Understand</strong></div></div><section class="section">' + sectionHead('Featured research', 'Current editorial plans', 'Working outlines are presented as drafts. No article is presented as completed research.', link('See all article drafts', '/blog/articles/', 'text-link')) + '<div class="grid">' + featured.map(articleCard).join('') + '</div><p class="status-note">All ten article plans are marked as drafts. Company claims, financial figures and references must be verified from primary sources before publication.</p></section><section class="section">' + sectionHead('Explore the coverage', 'Research categories', 'Browse the questions that guide the publication’s research programme.', link('Browse all categories', '/blog/categories/', 'text-link')) + '<div class="category-grid">' + data.categories.map(categoryCard).join('') + '</div></section><section class="section">' + sectionHead('Company research', 'Company directory', 'Profiles use a consistent framework and remain in progress until their evidence has been reviewed.', link('Open the directory', '/blog/companies/', 'text-link')) + '<div class="company-strip">' + companyPicks.map(company => '<a class="company-chip" href="' + companyHref(company) + '"><span>' + e(company.name) + '</span><span class="company-market">' + e(company.market) + '</span></a>').join('') + '</div></section><section class="about-callout"><div><h2>Independent, educational and evidence-led.</h2><p>PHARMA INSIDER explores the business behind medicines. We analyse pharmaceutical companies, financial performance, manufacturing, market strategies and industry developments to make the pharmaceutical industry easier to understand.</p></div><a class="button button-primary" href="/blog/about/">About the publication →</a></section>';
+    return '<section class="hero"><div class="hero-grid"><div class="hero-copy-block"><span class="eyebrow">Independent pharmaceutical industry research</span><h1>Understanding the Business Behind Medicines.</h1><p class="hero-copy">Exploring the global pharmaceutical industry through business strategy, financial analysis, operational insights and industry research.</p><div class="hero-actions"><a class="button button-primary" href="/blog/categories/">Explore Research <span class="arrow" aria-hidden="true">→</span></a><a class="button button-secondary" href="/blog/articles/">Browse Articles</a></div></div><figure class="hero-visual"><img src="/blog/assets/hero-pharma.png" alt="An unlabelled medicine vial and blister strip beside an open ledger on a pale research desk" width="198" height="112" fetchpriority="high"><figcaption><span>PHARMA INSIDER</span><span>Editorial research</span></figcaption></figure></div></section><div class="promise" aria-label="Editorial principles"><div class="promise-item"><span class="promise-number">01</span><strong>Research</strong></div><div class="promise-item"><span class="promise-number">02</span><strong>Analyse</strong></div><div class="promise-item"><span class="promise-number">03</span><strong>Understand</strong></div></div><section class="section">' + sectionHead('Featured research', 'Current editorial plans', 'Working outlines are presented as drafts. No article is presented as completed research.', link('See all article drafts', '/blog/articles/', 'text-link')) + '<div class="grid">' + featured.map(articleCard).join('') + '</div><p class="status-note">All ten article plans are marked as drafts. Company claims, financial figures and references must be verified from primary sources before publication.</p></section><section class="section">' + sectionHead('Explore the coverage', 'Research categories', 'Browse the questions that guide the publication’s research programme.', link('Browse all categories', '/blog/categories/', 'text-link')) + '<div class="category-grid">' + data.categories.map(categoryCard).join('') + '</div></section><section class="section">' + sectionHead('Company research', 'Company directory', 'Profiles use a consistent framework and remain in progress until their evidence has been reviewed.', link('Open the directory', '/blog/companies/', 'text-link')) + '<div class="company-strip">' + companyPicks.map(company => '<a class="company-chip" href="' + companyHref(company) + '"><span>' + e(company.name) + '</span><span class="company-market">' + e(company.market) + '</span></a>').join('') + '</div></section><section class="about-callout"><div><h2>Independent, educational and evidence-led.</h2><p>PHARMA INSIDER explores the business behind medicines. We analyse pharmaceutical companies, financial performance, manufacturing, market strategies and industry developments to make the pharmaceutical industry easier to understand.</p></div>' + hairlineEditorialFigure() + '<a class="button button-primary" href="/blog/about/">About the publication <span class="arrow" aria-hidden="true">→</span></a></section>';
   }
   function listPageIntro(kicker, title, copy) { return '<header class="page-intro"><p class="section-kicker">' + e(kicker) + '</p><h1>' + e(title) + '</h1><p class="section-copy">' + e(copy) + '</p></header>'; }
   function articlesPage() {
@@ -112,10 +122,27 @@
     document.querySelectorAll('.theme-toggle').forEach(btn => btn.addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem(THEME_KEY, next); } catch {}
-      applyTheme(next);
+      applyTheme(next, true);
     }));
     if (themeMedia && themeMedia.addEventListener) {
-      themeMedia.addEventListener('change', event => { if (!getStoredTheme()) applyTheme(event.matches ? 'dark' : 'light'); });
+      themeMedia.addEventListener('change', event => { if (!getStoredTheme()) applyTheme(event.matches ? 'dark' : 'light', true); });
+    }
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('[data-hairline]').forEach(stage => {
+        const container = stage.closest('section') || stage;
+        container.addEventListener('pointermove', event => {
+          const rect = container.getBoundingClientRect();
+          const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2));
+          const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2));
+          stage.style.setProperty('--hx', nx.toFixed(3));
+          stage.style.setProperty('--hy', ny.toFixed(3));
+        });
+        container.addEventListener('pointerleave', () => {
+          stage.style.setProperty('--hx', '0');
+          stage.style.setProperty('--hy', '0');
+        });
+      });
     }
     const progress = document.getElementById('reading-progress');
     if (progress) {
@@ -130,6 +157,20 @@
       updateProgress();
       window.addEventListener('scroll', updateProgress, {passive:true});
       window.addEventListener('resize', updateProgress);
+      const tocLinks = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+      const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      if ('IntersectionObserver' in window && sections.length) {
+        const setCurrent = id => tocLinks.forEach(a => {
+          if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+        setCurrent(sections[0].id);
+        const observer = new IntersectionObserver(entries => {
+          const visible = entries.filter(en => en.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible[0]) setCurrent(visible[0].target.id);
+        }, {rootMargin: '-96px 0px -65% 0px', threshold: 0});
+        sections.forEach(sec => observer.observe(sec));
+      }
     }
     const toggle = document.querySelector('.menu-toggle');
     const panel = document.getElementById('mobile-panel');
@@ -138,7 +179,7 @@
       toggle.addEventListener('click', () => { const open = panel.hidden; panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu'); });
       panel.querySelectorAll('a').forEach(anchor => anchor.addEventListener('click', close));
       document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) { close(); toggle.focus(); } });
-      window.addEventListener('resize', () => { if (window.innerWidth > 880) close(); });
+      window.addEventListener('resize', () => { if (window.innerWidth > 960) close(); });
     }
     document.querySelectorAll('[data-filter]').forEach(input => input.addEventListener('input', () => {
       const list = document.getElementById(input.dataset.filter); if (!list) return;
