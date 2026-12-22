@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#060809">
+  <meta name="theme-color" content="#050607">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Shreyansh Raj — Aspiring Security Engineer | Cybersecurity, Networking &amp; C++</title>
   <meta name="description" content="Portfolio of Shreyansh Raj, B.Tech Electronics and Communication Engineering student and aspiring Security Engineer focused on cybersecurity, computer networking, C++, Linux, and software development.">
@@ -20,11 +20,11 @@
   <meta name="twitter:description" content="B.Tech ECE student focused on cybersecurity, networking, Linux, and C++ development.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script>(function(){try{var t=localStorage.getItem('portfolio-theme');t=t==='light'?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f6f5':'#060809');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=7">
-  <script defer src="/assets/portfolio.js?v=4"></script>
-  <script defer src="/assets/universe.js?v=2"></script>
+  <script>(function(){try{var t=localStorage.getItem('portfolio-theme');t=t==='light'?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f6f5':'#050607');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=8">
+  <script defer src="/assets/portfolio.js?v=5"></script>
+  <script defer src="/assets/universe.js?v=3"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,17 +102,27 @@
     </header>
 
     <main>
-      <!-- 1. Hero: Interactive Digital Universe -->
+      <!-- 1. Hero: Monumental Luxury Digital Universe -->
       <section id="home" class="universe-hero" aria-labelledby="hero-name">
         <canvas id="universe-canvas" class="universe-canvas" aria-hidden="true"></canvas>
         <div class="universe-scrim" aria-hidden="true"></div>
 
         <div class="width hero-content">
-          <div class="hero-inner">
+          <div class="hero-telemetry">
+            <span>00 // Engineering Portfolio</span>
+            <span class="hero-telemetry-live">Ghaziabad, IN · Security &amp; Networks</span>
+          </div>
+
+          <div class="hero-title-block">
             <span class="hero-edu">B.Tech – Electronics and Communication Engineering</span>
-            <h1 id="hero-name" class="hero-name">Shreyansh Raj</h1>
-            <p class="hero-role">Aspiring Security Engineer | Cybersecurity | Networking | C++</p>
-            <p class="hero-summary">Most software is judged by what appears on the screen. I am more interested in what happens underneath — packets crossing a network interface, memory structured in C++, and the boundaries that keep a system observable and resilient.</p>
+            <h1 id="hero-name" class="hero-name">Shreyansh <span class="hero-name-italic">Raj</span></h1>
+          </div>
+
+          <div class="hero-floor">
+            <div>
+              <p class="hero-role">Aspiring Security Engineer | Cybersecurity | Networking | C++</p>
+              <p class="hero-summary">Most software is judged by what appears on the screen. I am more interested in what happens underneath — packets crossing a network interface, memory structured in C++, and the boundaries that keep a system observable and resilient.</p>
+            </div>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#projects">View Projects <span class="arrow" aria-hidden="true">→</span></a>
               <a class="btn btn-secondary" href="https://github.com/ShreyanshRaaJ" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
@@ -125,14 +135,14 @@
         <div class="universe-bar" aria-label="Generative dot universe controls">
           <div class="width universe-bar-inner">
             <div class="universe-modes" role="group" aria-label="Visual formations">
-              <button class="universe-mode-btn is-active" type="button" data-formation="field" aria-pressed="true">01 Dot Field</button>
+              <button class="universe-mode-btn" type="button" data-formation="field" aria-pressed="false">01 Dot Field</button>
               <button class="universe-mode-btn" type="button" data-formation="network" aria-pressed="false">02 Network</button>
-              <button class="universe-mode-btn" type="button" data-formation="geometric" aria-pressed="false">03 Geometry</button>
+              <button class="universe-mode-btn is-active" type="button" data-formation="geometric" aria-pressed="true">03 Geometry</button>
               <button class="universe-mode-btn" type="button" data-formation="waves" aria-pressed="false">04 Waves</button>
               <button class="universe-mode-btn" type="button" data-formation="signal" aria-pressed="false">05 Signal</button>
             </div>
             <div class="universe-bar-right">
-              <span id="universe-mode-label" class="universe-hint">01 · Dot Field</span>
+              <span id="universe-mode-label" class="universe-hint">03 · Geometric Universe</span>
               <button id="universe-explore-toggle" class="universe-explore-btn" type="button" aria-pressed="false">Explore Universe</button>
             </div>
           </div>
@@ -142,9 +152,11 @@
       <!-- 2. About -->
       <section id="about" class="section" aria-labelledby="about-title">
         <div class="width">
-          <span class="kicker">About</span>
-          <h2 id="about-title" class="section-title">Learning systems from the packet and memory layer up.</h2>
-          <div class="about-grid">
+          <div class="reveal">
+            <span class="kicker">01 · About</span>
+            <h2 id="about-title" class="section-title">Learning systems from the <em>packet and memory</em> layer up.</h2>
+          </div>
+          <div class="about-grid reveal">
             <div class="about-prose">
               <p>Studying <strong>Electronics and Communication Engineering</strong> trains you to think in signals, protocols, and physical constraints. That perspective pulled me straight toward computer networking and security engineering — fields where understanding how a system actually communicates matters far more than memorizing checklists.</p>
               <p>To turn coursework into muscle memory, I run an isolated virtual lab on Windows with VMware Workstation Pro and Kali Linux. Watching live TCP handshakes and DNS queries inside Wireshark, routing multi-node topologies in Cisco Packet Tracer, and writing C and C++ programs keeps my learning anchored in how real machines behave. I am an undergraduate learner and builder focused on defensive fundamentals — transparent about what I have built and disciplined about what I am still mastering.</p>
@@ -179,14 +191,14 @@
       <!-- 3. Technical Skills -->
       <section id="skills" class="section" aria-labelledby="skills-title">
         <div class="width">
-          <div class="section-head">
+          <div class="section-head reveal">
             <div>
-              <span class="kicker">Technical Skills</span>
-              <h2 id="skills-title" class="section-title">Tools I work with — and why they matter to my learning.</h2>
+              <span class="kicker">02 · Technical Skills</span>
+              <h2 id="skills-title" class="section-title">Tools I work with — and <em>why they matter</em> to my learning.</h2>
             </div>
           </div>
           <canvas class="skills-signal-ribbon" data-mini-universe="skills-network" aria-hidden="true"></canvas>
-          <div class="skills-grid">
+          <div class="skills-grid reveal">
             <div class="skill-group">
               <h3>Programming</h3>
               <ul class="skill-entries">
@@ -226,165 +238,175 @@
         </div>
       </section>
 
-      <!-- 4. Featured Projects -->
+      <!-- 4. Featured Projects: Asymmetric Case Study Spreads -->
       <section id="projects" class="section" aria-labelledby="projects-title">
         <div class="width">
-          <div class="section-head">
+          <div class="section-head reveal">
             <div>
-              <span class="kicker">Featured Projects</span>
-              <h2 id="projects-title" class="section-title">Work built to test ideas in practice.</h2>
+              <span class="kicker">03 · Featured Projects</span>
+              <h2 id="projects-title" class="section-title">Work built to test <em>ideas in practice.</em></h2>
               <p class="section-lead">Every project below is backed by a public GitHub repository, scoped honestly to what it actually does today.</p>
             </div>
             <a class="text-link" href="https://github.com/ShreyanshRaaJ?tab=repositories" target="_blank" rel="noopener noreferrer">All GitHub repositories <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
 
-          <div class="projects-grid">
-            <article class="project-card">
-              <div class="project-meta">
-                <div class="project-meta-left">
-                  <span class="project-category">Networking &amp; Security</span>
-                  <span class="project-status">Academic Deliverable</span>
+          <div class="cases-stack">
+            <!-- Case Study 01: NETSCOPE -->
+            <article class="case-spread reveal">
+              <div class="case-stage" aria-hidden="true">
+                <canvas data-mini-universe="netscope-radar"></canvas>
+                <div class="case-stage-bar">
+                  <span>01 // Networking &amp; Security</span>
+                  <span>127.0.0.1:5000</span>
                 </div>
-                <svg class="project-motif" viewBox="0 0 44 18" fill="none" aria-hidden="true">
-                  <line x1="4" y1="9" x2="40" y2="9" stroke="currentColor" stroke-width="0.7" opacity="0.45"/>
-                  <circle cx="6" cy="9" r="1.5" fill="currentColor" opacity="0.6"/>
-                  <circle cx="16" cy="5" r="1.6" class="dot-pulse"/>
-                  <circle cx="24" cy="13" r="1.5" fill="currentColor" opacity="0.6"/>
-                  <circle cx="34" cy="9" r="1.8" class="dot-pulse-b"/>
-                  <polyline points="6,9 16,5 24,13 34,9" stroke="currentColor" stroke-width="0.75" opacity="0.55"/>
-                </svg>
+                <div class="case-stage-foot">
+                  <span>Wireshark · TShark · Metadata Only</span>
+                  <span>Read-Only Firewall</span>
+                </div>
               </div>
-              <h3 class="project-title">NETSCOPE — Network Intelligence</h3>
-              <p class="project-desc">A local traffic-analysis dashboard built on top of Wireshark/TShark so host activity and protocol mixes can be read at a glance instead of scrolling through raw packet dumps.</p>
-              <p class="project-problem"><strong>Why it matters:</strong> Separates traffic observability from payload intrusion — inspecting metadata only and reading Windows Defender Firewall state without altering host rules.</p>
-              <ul class="project-features">
-                <li>Live packet metadata, protocol breakdowns, and IP/host summaries on <code>127.0.0.1:5000</code></li>
-                <li>Read-only Windows Defender Firewall status check alongside capture analytics</li>
-                <li>Explicitly labeled synthetic demo mode for safe offline walkthroughs</li>
-              </ul>
-              <div class="stack-row" aria-label="Technology stack">
-                <span class="stack-chip">Python 3.10+</span>
-                <span class="stack-chip">Wireshark / TShark</span>
-                <span class="stack-chip">Npcap</span>
-                <span class="stack-chip">Local Web UI</span>
-              </div>
-              <div class="project-links">
-                <a class="text-link" href="/projects/netscope/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="text-link" href="https://github.com/ShreyanshRaaJ/Network-Intelligence" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+              <div class="case-body">
+                <div class="case-index">01 / 04 <span>· Academic Deliverable</span></div>
+                <h3 class="case-title">NETSCOPE — Network Intelligence</h3>
+                <p class="case-desc">A local traffic-analysis dashboard built on top of Wireshark and TShark so host activity and protocol mixes can be read at a glance instead of scrolling through raw packet dumps.</p>
+                <p class="case-insight"><strong>Why it matters:</strong> Separates traffic observability from payload intrusion — inspecting packet metadata only and reading Windows Defender Firewall state without altering host rules.</p>
+                <ul class="case-points">
+                  <li>Live packet metadata, protocol breakdowns, and IP/host summaries on <code>127.0.0.1:5000</code></li>
+                  <li>Read-only Windows Defender Firewall status check alongside capture analytics</li>
+                  <li>Explicitly labeled synthetic demo mode for safe offline walkthroughs</li>
+                </ul>
+                <div class="stack-row" aria-label="Technology stack">
+                  <span class="stack-chip">Python 3.10+</span>
+                  <span class="stack-chip">Wireshark / TShark</span>
+                  <span class="stack-chip">Npcap</span>
+                  <span class="stack-chip">Local Web UI</span>
+                </div>
+                <div class="project-links">
+                  <a class="text-link" href="/projects/netscope/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
+                  <a class="text-link" href="https://github.com/ShreyanshRaaJ/Network-Intelligence" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
 
-            <article class="project-card">
-              <div class="project-meta">
-                <div class="project-meta-left">
-                  <span class="project-category">Web Engineering</span>
-                  <span class="project-status">Live Production</span>
+            <!-- Case Study 02: Personal Engineering Portfolio -->
+            <article class="case-spread is-reversed reveal">
+              <div class="case-stage" aria-hidden="true">
+                <canvas data-mini-universe="portfolio-matrix"></canvas>
+                <div class="case-stage-bar">
+                  <span>02 // Web Architecture</span>
+                  <span>shreyanshraj.work</span>
                 </div>
-                <svg class="project-motif" viewBox="0 0 44 18" fill="none" aria-hidden="true">
-                  <circle cx="8" cy="5" r="1.4" fill="currentColor" opacity="0.5"/>
-                  <circle cx="18" cy="5" r="1.5" class="dot-pulse"/>
-                  <circle cx="28" cy="5" r="1.4" fill="currentColor" opacity="0.5"/>
-                  <circle cx="38" cy="5" r="1.4" fill="currentColor" opacity="0.5"/>
-                  <circle cx="8" cy="13" r="1.4" fill="currentColor" opacity="0.5"/>
-                  <circle cx="18" cy="13" r="1.4" fill="currentColor" opacity="0.5"/>
-                  <circle cx="28" cy="13" r="1.5" class="dot-pulse-b"/>
-                  <circle cx="38" cy="13" r="1.4" fill="currentColor" opacity="0.5"/>
-                </svg>
+                <div class="case-stage-foot">
+                  <span>0 Dependencies · 2D Canvas</span>
+                  <span>Live Production</span>
+                </div>
               </div>
-              <h3 class="project-title">Personal Engineering Portfolio</h3>
-              <p class="project-desc">This site itself — engineered from scratch as a dependency-free static deployment on GitHub Pages with custom DNS, modular CSS tokens, and a custom 2D Canvas dot engine.</p>
-              <p class="project-problem"><strong>Why it matters:</strong> Proves you do not need heavy frameworks or third-party scripts to ship responsive visuals, clean accessibility, and fast page loads.</p>
-              <ul class="project-features">
-                <li>Five original mathematical particle formations built with typed arrays</li>
-                <li>Dedicated static project pages, light/dark persistence, and custom 404</li>
-                <li>Zero third-party JavaScript, canonical SEO metadata, and XML sitemap</li>
-              </ul>
-              <div class="stack-row" aria-label="Technology stack">
-                <span class="stack-chip">HTML5</span>
-                <span class="stack-chip">CSS3</span>
-                <span class="stack-chip">Canvas / JS</span>
-                <span class="stack-chip">GitHub Pages</span>
-              </div>
-              <div class="project-links">
-                <a class="text-link" href="/projects/portfolio-platform/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="text-link" href="https://github.com/ShreyanshRaaJ/Portfolio" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-                <a class="text-link" href="https://shreyanshraj.work/" target="_blank" rel="noopener noreferrer">Live Site <span class="arrow" aria-hidden="true">↗</span></a>
+              <div class="case-body">
+                <div class="case-index">02 / 04 <span>· Live Production</span></div>
+                <h3 class="case-title">Personal Engineering Portfolio</h3>
+                <p class="case-desc">This site itself — engineered from scratch as a dependency-free static deployment on GitHub Pages with custom DNS, modular CSS tokens, and an original 2D Canvas particle engine.</p>
+                <p class="case-insight"><strong>Why it matters:</strong> Proves you do not need heavy frameworks or third-party scripts to ship expressive typography, responsive generative visuals, clean accessibility, and fast page loads.</p>
+                <ul class="case-points">
+                  <li>Five original mathematical particle formations rendered with typed arrays</li>
+                  <li>Dedicated static project case-study pages, theme persistence, and custom 404</li>
+                  <li>Zero third-party JavaScript, canonical SEO metadata, and XML sitemap</li>
+                </ul>
+                <div class="stack-row" aria-label="Technology stack">
+                  <span class="stack-chip">HTML5</span>
+                  <span class="stack-chip">CSS3</span>
+                  <span class="stack-chip">Canvas / JS</span>
+                  <span class="stack-chip">GitHub Pages</span>
+                </div>
+                <div class="project-links">
+                  <a class="text-link" href="/projects/portfolio-platform/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
+                  <a class="text-link" href="https://github.com/ShreyanshRaaJ/Portfolio" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://shreyanshraj.work/" target="_blank" rel="noopener noreferrer">Live Site <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
 
-            <article class="project-card">
-              <div class="project-meta">
-                <div class="project-meta-left">
-                  <span class="project-category">Front-End Practice</span>
-                  <span class="project-status">Static Concept</span>
+            <!-- Case Studies 03 & 04: Asymmetric Secondary Pair -->
+            <div class="cases-pair reveal">
+              <article class="case-secondary-item">
+                <div class="case-stage" aria-hidden="true">
+                  <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="44" y="54" width="392" height="170" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
+                    <line x1="44" y1="90" x2="436" y2="90" stroke="currentColor" stroke-opacity="0.12"/>
+                    <rect x="64" y="108" width="160" height="96" stroke="var(--warm)" stroke-opacity="0.45" stroke-width="1"/>
+                    <line x1="244" y1="116" x2="404" y2="116" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+                    <line x1="244" y1="136" x2="368" y2="136" stroke="currentColor" stroke-opacity="0.26" stroke-width="1"/>
+                    <line x1="244" y1="154" x2="386" y2="154" stroke="currentColor" stroke-opacity="0.26" stroke-width="1"/>
+                    <rect x="244" y="176" width="94" height="24" rx="12" stroke="var(--green)" stroke-opacity="0.7" stroke-width="1"/>
+                    <circle cx="144" cy="156" r="28" stroke="var(--warm)" stroke-opacity="0.55" stroke-dasharray="3 4"/>
+                    <circle cx="144" cy="156" r="4" fill="var(--green)"/>
+                    <text x="64" y="76" fill="currentColor" fill-opacity="0.5" font-family="IBM Plex Mono, monospace" font-size="10">PROJECT_KUKKDU-KU.HTML · PURE HTML5 / CSS3</text>
+                  </svg>
+                  <div class="case-stage-bar">
+                    <span>03 // Front-End Practice</span>
+                    <span>Static Concept</span>
+                  </div>
                 </div>
-                <svg class="project-motif" viewBox="0 0 44 18" fill="none" aria-hidden="true">
-                  <polygon points="22,2 38,9 22,16 6,9" stroke="currentColor" stroke-width="0.75" opacity="0.5"/>
-                  <circle cx="22" cy="9" r="1.7" class="dot-pulse"/>
-                  <circle cx="6" cy="9" r="1.2" fill="currentColor" opacity="0.55"/>
-                  <circle cx="38" cy="9" r="1.2" fill="currentColor" opacity="0.55"/>
-                </svg>
-              </div>
-              <h3 class="project-title">KUKKDU-KU — Restaurant Website</h3>
-              <p class="project-desc">An early single-page restaurant concept written in pure HTML and CSS to practice visual pacing, menu structure, and brand layout without relying on UI templates.</p>
-              <p class="project-problem"><strong>What I learned:</strong> How raw CSS spacing, contrast, and section rhythm carry a brand page before adding any JavaScript or component libraries.</p>
-              <ul class="project-features">
-                <li>Self-contained single-page markup with clean visual hierarchy</li>
-                <li>Hand-written CSS layout and food-focused presentation</li>
-                <li>Preserved openly on GitHub as an early front-end milestone</li>
-              </ul>
-              <div class="stack-row" aria-label="Technology stack">
-                <span class="stack-chip">HTML5</span>
-                <span class="stack-chip">CSS3</span>
-              </div>
-              <div class="project-links">
-                <a class="text-link" href="/projects/kukkdu-ku/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="text-link" href="https://github.com/ShreyanshRaaJ/Biriyani_Project" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-              </div>
-            </article>
+                <div class="case-index">03 / 04 <span>· Static Concept</span></div>
+                <h3 class="case-title">KUKKDU-KU — Restaurant Website</h3>
+                <p class="case-desc">An early single-page restaurant concept written in pure HTML and CSS to practice visual pacing, menu structure, and brand layout without relying on UI templates.</p>
+                <p class="case-insight"><strong>What I learned:</strong> How raw CSS spacing, contrast, and section rhythm carry a brand page before reaching for JavaScript or component libraries.</p>
+                <div class="stack-row" aria-label="Technology stack">
+                  <span class="stack-chip">HTML5</span>
+                  <span class="stack-chip">CSS3</span>
+                </div>
+                <div class="project-links">
+                  <a class="text-link" href="/projects/kukkdu-ku/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
+                  <a class="text-link" href="https://github.com/ShreyanshRaaJ/Biriyani_Project" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </article>
 
-            <article class="project-card">
-              <div class="project-meta">
-                <div class="project-meta-left">
-                  <span class="project-category">Coursework &amp; Fundamentals</span>
-                  <span class="project-status">2 Repositories</span>
+              <article class="case-secondary-item">
+                <div class="case-stage" aria-hidden="true">
+                  <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="currentColor" stroke-opacity="0.14" stroke-width="1">
+                      <line x1="48" y1="84" x2="432" y2="84"/>
+                      <line x1="48" y1="126" x2="432" y2="126"/>
+                      <line x1="48" y1="168" x2="432" y2="168"/>
+                      <line x1="48" y1="210" x2="432" y2="210"/>
+                      <line x1="176" y1="54" x2="176" y2="232"/>
+                      <line x1="304" y1="54" x2="304" y2="232"/>
+                    </g>
+                    <circle cx="112" cy="84" r="4" fill="var(--green)"/>
+                    <circle cx="240" cy="126" r="4" fill="var(--warm)"/>
+                    <circle cx="368" cy="168" r="4" fill="var(--green)"/>
+                    <circle cx="240" cy="210" r="3" fill="currentColor" fill-opacity="0.6"/>
+                    <polyline points="112,84 240,126 368,168 240,210" stroke="var(--green)" stroke-opacity="0.55" stroke-width="1.1"/>
+                    <text x="56" y="72" fill="currentColor" fill-opacity="0.5" font-family="IBM Plex Mono, monospace" font-size="10">18 WORKSHOP MODULES · SEMANTIC FORMS &amp; TABLES</text>
+                  </svg>
+                  <div class="case-stage-bar">
+                    <span>04 // Coursework &amp; Fundamentals</span>
+                    <span>2 Repositories</span>
+                  </div>
                 </div>
-                <svg class="project-motif" viewBox="0 0 44 18" fill="none" aria-hidden="true">
-                  <line x1="6" y1="5" x2="38" y2="5" stroke="currentColor" stroke-width="0.7" opacity="0.45"/>
-                  <line x1="6" y1="13" x2="30" y2="13" stroke="currentColor" stroke-width="0.7" opacity="0.45"/>
-                  <circle cx="14" cy="5" r="1.5" class="dot-pulse"/>
-                  <circle cx="30" cy="13" r="1.5" class="dot-pulse-b"/>
-                  <circle cx="38" cy="5" r="1.3" fill="currentColor" opacity="0.55"/>
-                </svg>
-              </div>
-              <h3 class="project-title">Web Development Lab &amp; Assignments</h3>
-              <p class="project-desc">Eighteen incremental workshop assignments and ECE lab exercises built to drill semantic HTML, accessible forms, complex tables, and native browser validation.</p>
-              <p class="project-problem"><strong>What I learned:</strong> Good web engineering starts with native browser semantics — labels, fieldsets, landmarks, and validation — before reaching for scripts.</p>
-              <ul class="project-features">
-                <li>18 progressive modules culminating in a student admission form mini-project</li>
-                <li>Hands-on drills in accessibility, navigation, and responsive tables</li>
-                <li>Published across two clean, inspectable coursework repositories</li>
-              </ul>
-              <div class="stack-row" aria-label="Technology stack">
-                <span class="stack-chip">HTML5</span>
-                <span class="stack-chip">CSS3</span>
-                <span class="stack-chip">Accessibility</span>
-              </div>
-              <div class="project-links">
-                <a class="text-link" href="/projects/web-development-lab/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="text-link" href="https://github.com/ShreyanshRaaJ/-WebD-Workshop-Assignments" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-              </div>
-            </article>
+                <div class="case-index">04 / 04 <span>· 2 Repositories</span></div>
+                <h3 class="case-title">Web Development Lab &amp; Assignments</h3>
+                <p class="case-desc">Eighteen incremental workshop assignments and ECE lab exercises built to drill semantic HTML, accessible forms, structured tables, and native browser validation.</p>
+                <p class="case-insight"><strong>What I learned:</strong> Reliable web engineering starts with native browser semantics — labels, fieldsets, landmarks, and validation — long before scripts.</p>
+                <div class="stack-row" aria-label="Technology stack">
+                  <span class="stack-chip">HTML5</span>
+                  <span class="stack-chip">CSS3</span>
+                  <span class="stack-chip">Accessibility</span>
+                </div>
+                <div class="project-links">
+                  <a class="text-link" href="/projects/web-development-lab/">Read Case Study <span class="arrow" aria-hidden="true">→</span></a>
+                  <a class="text-link" href="https://github.com/ShreyanshRaaJ/-WebD-Workshop-Assignments" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- 5. Contact -->
       <section id="contact" class="section section-contact" aria-labelledby="contact-title">
-        <div class="width contact-grid">
+        <div class="width contact-grid reveal">
           <div>
-            <span class="kicker">Contact</span>
-            <h2 id="contact-title" class="section-title">Let's talk systems, security, or internships.</h2>
+            <span class="kicker">04 · Contact</span>
+            <h2 id="contact-title" class="section-title">Let's talk systems, <em>security,</em> or internships.</h2>
             <p class="section-lead">If your team is hiring an undergraduate intern who cares about networking fundamentals, C++, and clean execution — or if you want to compare notes on a project — reach out directly.</p>
           </div>
           <div>

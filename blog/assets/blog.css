@@ -1057,7 +1057,14 @@ html[data-theme="dark"] .article-cover img {
 .article-lede {
   margin: 0 0 32px;
   color: var(--ink);
-  font: 400 22px/1.52 var(--serif);
+  font: 400 22px/1.56 var(--serif);
+}
+
+.article-lede::first-letter {
+  float: left;
+  padding: 5px 10px 0 0;
+  color: var(--green);
+  font: 500 54px/0.86 var(--serif);
 }
 
 .article-section {
