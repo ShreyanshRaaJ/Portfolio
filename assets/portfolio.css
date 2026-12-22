@@ -191,17 +191,6 @@ code {
   color: var(--green);
 }
 
-.nav a.nav-blog {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--green);
-}
-
-.nav a.nav-blog:hover {
-  color: var(--green-deep);
-}
-
 .header-controls {
   display: inline-flex;
   align-items: center;
@@ -292,10 +281,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 .mobile-nav a {
   padding: 13px 0;
   border-bottom: 1px solid var(--line);
-}
-
-.mobile-nav a[href="/blog/"] {
-  color: var(--green);
 }
 
 /* Shared Elements */
@@ -422,10 +407,6 @@ a:hover > .arrow,
 .section {
   padding-block: 84px;
   border-top: 1px solid var(--line);
-}
-
-.section-surface {
-  background: var(--surface);
 }
 
 .section-head {
@@ -638,121 +619,7 @@ a:hover > .arrow,
   margin-top: 18px;
 }
 
-/* Section 5: Blog Preview (PHARMA INSIDER — Distinct Identity) */
-.pub-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  padding-bottom: 32px;
-  margin-bottom: 32px;
-  border-bottom: 1px solid var(--line);
-}
-
-.pub-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.pi-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 4px;
-  background: var(--green);
-  color: var(--on-green);
-  font: 500 13px/1 var(--serif);
-}
-
-.pub-tag {
-  color: var(--muted);
-  font: 400 12px/1.3 var(--mono);
-}
-
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.blog-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  transition: border-color 150ms ease;
-}
-
-.blog-card:hover {
-  border-color: var(--green);
-}
-
-.blog-thumb {
-  display: block;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background: var(--raised);
-}
-
-.blog-thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-html[data-theme="dark"] .blog-thumb img {
-  filter: brightness(0.78) contrast(1.06) saturate(0.92);
-}
-
-.blog-card-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 20px;
-}
-
-.blog-card-meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
-}
-
-.blog-cat {
-  color: var(--green);
-  font-weight: 500;
-}
-
-.blog-date {
-  color: var(--muted);
-  font: 400 11px/1.3 var(--mono);
-}
-
-.blog-card h3 {
-  margin: 10px 0 8px;
-  color: var(--ink);
-  font: 500 19px/1.28 var(--serif);
-}
-
-.blog-card p {
-  margin: 0 0 16px;
-  color: var(--secondary);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.blog-card .text-link {
-  margin-top: auto;
-  align-self: flex-start;
-}
-
-/* Section 6: Contact */
+/* Section 5: Contact */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -1014,16 +881,12 @@ html[data-theme="dark"] .blog-thumb img {
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .blog-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .about-grid,
   .contact-grid,
   .detail-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
-  .pub-header,
   .section-head {
     flex-direction: column;
     align-items: flex-start;
@@ -1043,8 +906,7 @@ html[data-theme="dark"] .blog-thumb img {
     grid-template-columns: minmax(0, 1fr);
     padding: 6px 24px 18px;
   }
-  .projects-grid,
-  .blog-grid {
+  .projects-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero {

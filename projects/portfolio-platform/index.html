@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Portfolio &amp; PHARMA INSIDER Web Architecture | Shreyansh Raj</title>
-  <meta name="description" content="Architecture notes for shreyanshraj.work — a zero-dependency static engineering portfolio and multi-route PHARMA INSIDER publication hosted on GitHub Pages.">
+  <title>Personal Engineering Portfolio | Shreyansh Raj</title>
+  <meta name="description" content="Architecture notes for shreyanshraj.work — a zero-dependency static engineering portfolio hosted on GitHub Pages.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://shreyanshraj.work/projects/portfolio-platform/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Shreyansh Raj">
-  <meta property="og:title" content="Portfolio &amp; PHARMA INSIDER Web Architecture | Shreyansh Raj">
-  <meta property="og:description" content="Zero-dependency static web architecture on GitHub Pages with custom DNS, modular CSS tokens, dark mode, and 45+ static routes.">
+  <meta property="og:title" content="Personal Engineering Portfolio | Shreyansh Raj">
+  <meta property="og:description" content="Zero-dependency static engineering portfolio on GitHub Pages with custom DNS, modular CSS tokens, dark mode, and dedicated project routes.">
   <meta property="og:url" content="https://shreyanshraj.work/projects/portfolio-platform/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>(function(){try{var t=localStorage.getItem('site-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#111613':'#f4f1e8');}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=3">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=4">
   <script defer src="/assets/portfolio.js?v=2"></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
           <a href="/#about">About</a>
           <a href="/#skills">Skills</a>
           <a href="/#projects" aria-current="page">Projects</a>
-          <a class="nav-blog" href="/blog/">Blog <span aria-hidden="true">↗</span></a>
+          <a href="/blog/">Blog</a>
           <a href="/#contact">Contact</a>
         </nav>
         <div class="header-controls">
@@ -52,7 +52,7 @@
         <a href="/#about">About</a>
         <a href="/#skills">Skills</a>
         <a href="/#projects">Projects</a>
-        <a href="/blog/">Blog · PHARMA INSIDER ↗</a>
+        <a href="/blog/">Blog</a>
         <a href="/#contact">Contact</a>
       </nav>
     </header>
@@ -63,17 +63,16 @@
         <span aria-hidden="true">/</span>
         <a href="/#projects">Projects</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Portfolio &amp; PHARMA INSIDER Platform</span>
+        <span aria-current="page">Personal Engineering Portfolio</span>
       </nav>
 
       <header class="detail-hero">
         <span class="kicker">Web Engineering · Live Production</span>
-        <h1>Portfolio &amp; PHARMA INSIDER Platform</h1>
-        <p>A lightweight, zero-dependency static web architecture deployed on GitHub Pages with custom domain routing, cleanly separating an engineering portfolio at <code>/</code> from an independent multi-route research publication at <code>/blog/</code>.</p>
+        <h1>Personal Engineering Portfolio</h1>
+        <p>A lightweight, zero-dependency static engineering portfolio deployed on GitHub Pages with custom domain DNS (<code>shreyanshraj.work</code>), modular assets, and dedicated project documentation pages.</p>
         <div class="detail-actions">
           <a class="btn btn-primary" href="https://github.com/ShreyanshRaaJ/Portfolio" target="_blank" rel="noopener noreferrer">View GitHub Repository <span class="arrow" aria-hidden="true">↗</span></a>
           <a class="btn btn-secondary" href="https://shreyanshraj.work/" target="_blank" rel="noopener noreferrer">Live Portfolio <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="btn btn-secondary" href="/blog/">Live Blog (/blog/) <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </header>
 
@@ -81,22 +80,22 @@
         <div>
           <section class="detail-section">
             <h2>Problem Being Solved &amp; Objective</h2>
-            <p>Serving both a personal engineering portfolio and an independent multi-page research publication from a single custom domain without server maintenance, bloated JS frameworks, or identity confusion.</p>
+            <p>Delivering a fast, accessible, and maintainable personal engineering portfolio on static hosting with a custom domain — without server maintenance, bloated JS frameworks, or third-party script dependencies.</p>
           </section>
 
           <section class="detail-section">
             <h2>Architecture &amp; Key Features</h2>
             <ul>
               <li><strong>Zero third-party JavaScript:</strong> Built with semantic HTML5, CSS custom properties, and lean vanilla JS for fast initial paint and minimal attack surface.</li>
-              <li><strong>Shared theme synchronization:</strong> No-flash light/dark mode persisted in <code>localStorage</code> across <code>/</code>, <code>/projects/*</code>, and all 40+ <code>/blog/*</code> pages.</li>
-              <li><strong>Dedicated static routes:</strong> Individual directory-based <code>index.html</code> routes for projects, article outlines, categories, company profiles, and a branded <code>404.html</code>.</li>
-              <li><strong>Technical SEO:</strong> Canonical links, Open Graph and Twitter metadata, JSON-LD <code>Person</code>/<code>WebSite</code> structured data, <code>robots.txt</code>, and full XML <code>sitemap.xml</code>.</li>
+              <li><strong>Theme persistence:</strong> No-flash light and dark mode persisted in <code>localStorage</code> with system preference fallback.</li>
+              <li><strong>Dedicated static routes:</strong> Individual directory-based <code>index.html</code> pages for each technical project plus a branded <code>404.html</code>.</li>
+              <li><strong>Technical SEO:</strong> Canonical links, Open Graph and Twitter metadata, JSON-LD <code>Person</code>/<code>WebSite</code> structured data, <code>robots.txt</code>, and XML <code>sitemap.xml</code>.</li>
             </ul>
           </section>
 
           <section class="detail-section">
             <h2>Technical Challenges Addressed</h2>
-            <p>Refactored legacy exported markup with heavy inline overrides into a clean single-source token stylesheet, eliminated horizontal overflow across desktop and mobile viewports, and ensured static GitHub Pages sub-routes resolve reliably without server-side rewrites.</p>
+            <p>Refactored legacy exported markup with heavy inline overrides into a clean single-source token stylesheet, eliminated horizontal overflow across desktop and mobile viewports, and kept static GitHub Pages routes clean and reliable.</p>
           </section>
         </div>
 
@@ -109,8 +108,8 @@
             <dd>HTML5, CSS3 Custom Properties, Vanilla JavaScript, GitHub Pages, Custom DNS (<code>CNAME</code>)</dd>
             <dt>Repository</dt>
             <dd><a class="text-link" href="https://github.com/ShreyanshRaaJ/Portfolio" target="_blank" rel="noopener noreferrer">ShreyanshRaaJ/Portfolio ↗</a></dd>
-            <dt>Live URLs</dt>
-            <dd><a class="text-link" href="https://shreyanshraj.work/">shreyanshraj.work</a> · <a class="text-link" href="/blog/">/blog/</a></dd>
+            <dt>Live URL</dt>
+            <dd><a class="text-link" href="https://shreyanshraj.work/">shreyanshraj.work</a></dd>
           </dl>
         </aside>
       </div>
@@ -126,7 +125,6 @@
         <span class="footer-credit">Shreyansh Raj · B.Tech ECE · Aspiring Security Engineer</span>
         <div class="footer-right">
           <a href="/">Portfolio</a>
-          <a href="/blog/">PHARMA INSIDER ↗</a>
           <a href="https://github.com/ShreyanshRaaJ" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/shreyansh-raj-53aa91435/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
