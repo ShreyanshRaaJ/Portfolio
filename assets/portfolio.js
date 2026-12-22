@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const THEME_KEY = 'site-theme';
+  const THEME_KEY = 'portfolio-theme';
   const themeToggle = document.getElementById('theme-toggle');
 
   function getStoredTheme() {
@@ -18,7 +18,7 @@
     if (instant) document.documentElement.classList.add('theme-switching');
     document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isLight ? '#f4f1e8' : '#060809');
+    if (meta) meta.setAttribute('content', isLight ? '#f5f6f5' : '#060809');
     if (themeToggle) {
       themeToggle.setAttribute('aria-pressed', String(!isLight));
       themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
@@ -69,19 +69,29 @@
     });
   }
 
-  // Active nav section tracking on homepage
+  // Active nav section tracking on homepage (clean top-of-page Home priority)
   const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
   const observedSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window && observedSections.length) {
+  if (observedSections.length) {
     const setActive = id => navLinks.forEach(a => {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(en => en.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (visible[0]) setActive(visible[0].target.id);
-    }, { rootMargin: '-96px 0px -60% 0px', threshold: 0 });
-    observedSections.forEach(sec => observer.observe(sec));
+    const updateActive = () => {
+      if (window.scrollY < 160) {
+        setActive('home');
+        return;
+      }
+      const marker = window.scrollY + 140;
+      let current = observedSections[0].id;
+      for (const sec of observedSections) {
+        if (sec.offsetTop <= marker) current = sec.id;
+      }
+      setActive(current);
+    };
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
   }
 
   // Copy email helper

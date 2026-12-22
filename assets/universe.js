@@ -8,10 +8,10 @@
     const isLight = document.documentElement.dataset.theme === 'light';
     if (isLight) {
       return {
-        bg: '#f4f1e8',
-        primary: [24, 28, 25],
-        muted: [110, 118, 112],
-        accent: [20, 91, 67],
+        bg: '#f5f6f5',
+        primary: [20, 24, 23],
+        muted: [104, 116, 114],
+        accent: [14, 107, 80],
         lineAlpha: 0.16,
         accentLineAlpha: 0.34,
       };

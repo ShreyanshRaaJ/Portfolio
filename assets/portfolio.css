@@ -18,7 +18,7 @@
   --scrim-mid: rgba(6, 8, 9, 0.56);
   --scrim-end: rgba(6, 8, 9, 0.08);
   --header-bg: rgba(6, 8, 9, 0.86);
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   --width: 1140px;
@@ -26,22 +26,22 @@
 
 html[data-theme="light"] {
   color-scheme: light;
-  --paper: #f4f1e8;
-  --surface: #fbfaf6;
-  --raised: #ece7dc;
-  --ink: #1e221d;
-  --secondary: #3a4139;
-  --muted: #5a6259;
-  --line: #d8d3c7;
-  --line-strong: #bfb9aa;
-  --green: #145b43;
-  --green-deep: #0f3f2f;
-  --green-soft: #e6eee7;
-  --on-green: #fffdf8;
-  --scrim-start: rgba(244, 241, 232, 0.9);
-  --scrim-mid: rgba(244, 241, 232, 0.62);
-  --scrim-end: rgba(244, 241, 232, 0.12);
-  --header-bg: rgba(244, 241, 232, 0.9);
+  --paper: #f5f6f5;
+  --surface: #ffffff;
+  --raised: #eaeeed;
+  --ink: #141817;
+  --secondary: #3d4745;
+  --muted: #5f6b69;
+  --line: #d6dddb;
+  --line-strong: #b9c4c1;
+  --green: #0e6b50;
+  --green-deep: #094f3a;
+  --green-soft: #e4f0ec;
+  --on-green: #ffffff;
+  --scrim-start: rgba(245, 246, 245, 0.92);
+  --scrim-mid: rgba(245, 246, 245, 0.64);
+  --scrim-end: rgba(245, 246, 245, 0.14);
+  --header-bg: rgba(245, 246, 245, 0.9);
 }
 
 *,
@@ -171,7 +171,8 @@ code {
 }
 
 .brand-name {
-  font: 600 16px/1.15 var(--serif);
+  font: 600 16px/1.15 var(--display);
+  letter-spacing: -0.02em;
 }
 
 .nav {
@@ -429,8 +430,8 @@ a:hover > .arrow,
 .hero-name {
   margin: 0 0 12px;
   color: var(--ink);
-  font: 400 clamp(50px, 6.2vw, 78px)/1.0 var(--serif);
-  letter-spacing: -0.025em;
+  font: 600 clamp(38px, 6vw, 74px)/1.02 var(--display);
+  letter-spacing: -0.035em;
 }
 
 .hero-role {
@@ -552,8 +553,8 @@ a:hover > .arrow,
 .section-title {
   margin: 0;
   color: var(--ink);
-  font: 400 clamp(32px, 3.6vw, 44px)/1.12 var(--serif);
-  letter-spacing: -0.02em;
+  font: 600 clamp(28px, 3.4vw, 42px)/1.12 var(--display);
+  letter-spacing: -0.03em;
 }
 
 .section-lead {
@@ -660,7 +661,8 @@ a:hover > .arrow,
 .skill-group h3 {
   margin: 0 0 16px;
   color: var(--ink);
-  font: 500 21px/1.25 var(--serif);
+  font: 600 19px/1.25 var(--display);
+  letter-spacing: -0.02em;
 }
 
 .skill-entries {
@@ -765,7 +767,8 @@ a:hover > .arrow,
 .project-title {
   margin: 0 0 10px;
   color: var(--ink);
-  font: 500 24px/1.22 var(--serif);
+  font: 600 22px/1.24 var(--display);
+  letter-spacing: -0.02em;
 }
 
 .project-desc {
@@ -930,8 +933,8 @@ a:hover > .arrow,
 .detail-hero h1 {
   margin: 10px 0 14px;
   color: var(--ink);
-  font: 400 clamp(38px, 4.8vw, 56px)/1.08 var(--serif);
-  letter-spacing: -0.02em;
+  font: 600 clamp(32px, 4.4vw, 52px)/1.08 var(--display);
+  letter-spacing: -0.03em;
 }
 
 .detail-hero p {
@@ -972,7 +975,8 @@ a:hover > .arrow,
 .detail-section h2 {
   margin: 0 0 12px;
   color: var(--ink);
-  font: 500 24px/1.25 var(--serif);
+  font: 600 22px/1.25 var(--display);
+  letter-spacing: -0.02em;
 }
 
 .detail-section p {
@@ -1142,19 +1146,23 @@ a:hover > .arrow,
 
 @media (max-width: 620px) {
   .width {
-    width: min(calc(100% - 32px), var(--width));
+    width: min(calc(100% - 28px), var(--width));
   }
   .header-inner {
-    min-height: 64px;
+    min-height: 62px;
   }
   .mobile-nav {
-    padding: 6px 16px 16px;
+    padding: 6px 14px 16px;
   }
   .hero-content {
-    padding-block: 48px 32px;
+    padding-block: 44px 28px;
   }
   .hero-name {
-    font-size: clamp(42px, 12vw, 56px);
+    font-size: clamp(36px, 11vw, 52px);
+  }
+  .universe-mode-btn {
+    padding: 4px 8px;
+    font-size: 10px;
   }
   .section {
     padding-block: 60px;

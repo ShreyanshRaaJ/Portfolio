@@ -2,27 +2,27 @@
 
 :root {
   color-scheme: light;
-  --ink: #1e221d;
-  --ink-soft: #3a4139;
-  --muted: #5d645c;
-  --paper: #f4f1e8;
-  --surface: #fbfaf6;
-  --raised: #ece7dc;
-  --line: #d8d3c7;
-  --line-strong: #c2bcad;
-  --green: #145b43;
-  --green-deep: #0f3f2f;
-  --green-soft: #e4ece4;
-  --clay: #8a5b33;
-  --white: #fffdf8;
-  --on-green: #fffdf8;
-  --callout-bg: #103d2f;
-  --callout-ink: #fffdf8;
-  --callout-muted: #dbe4dc;
-  --callout-line: rgba(255, 253, 248, 0.16);
-  --callout-btn-bg: #fffdf8;
-  --callout-btn-ink: #103d2f;
-  --callout-btn-hover: #e4ece4;
+  --ink: #1b1f24;
+  --ink-soft: #343b42;
+  --muted: #5c646d;
+  --paper: #f6f2ea;
+  --surface: #fdfbf7;
+  --raised: #ede7db;
+  --line: #d8d0c1;
+  --line-strong: #beb4a3;
+  --green: #163a5f;
+  --green-deep: #0f2a46;
+  --green-soft: #e8eef4;
+  --clay: #8c3b2b;
+  --white: #fdfbf7;
+  --on-green: #fdfbf7;
+  --callout-bg: #132c47;
+  --callout-ink: #fdfbf7;
+  --callout-muted: #d6e0ea;
+  --callout-line: rgba(253, 251, 247, 0.16);
+  --callout-btn-bg: #fdfbf7;
+  --callout-btn-ink: #132c47;
+  --callout-btn-hover: #e8eef4;
   --width: 1280px;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -31,27 +31,27 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #eef1eb;
-  --ink-soft: #c5cec7;
-  --muted: #93a198;
-  --paper: #111613;
-  --surface: #171f1b;
-  --raised: #1e2822;
-  --line: #28342e;
-  --line-strong: #394a41;
-  --green: #58be90;
-  --green-deep: #7bd6ad;
-  --green-soft: #16261f;
-  --clay: #e0a96d;
-  --white: #fffdf8;
-  --on-green: #0a1711;
-  --callout-bg: #16231d;
-  --callout-ink: #eef1eb;
-  --callout-muted: #c2ccc5;
-  --callout-line: #2a3a32;
-  --callout-btn-bg: #58be90;
-  --callout-btn-ink: #0a1711;
-  --callout-btn-hover: #7bd6ad;
+  --ink: #edf1f5;
+  --ink-soft: #c4ccd4;
+  --muted: #8f9ba8;
+  --paper: #11151a;
+  --surface: #171d24;
+  --raised: #202833;
+  --line: #29323d;
+  --line-strong: #3a4656;
+  --green: #7bb2e5;
+  --green-deep: #9ec8ee;
+  --green-soft: #172534;
+  --clay: #d98c72;
+  --white: #fdfbf7;
+  --on-green: #0a1420;
+  --callout-bg: #162230;
+  --callout-ink: #edf1f5;
+  --callout-muted: #c2ccd6;
+  --callout-line: #2b3a4c;
+  --callout-btn-bg: #7bb2e5;
+  --callout-btn-ink: #0a1420;
+  --callout-btn-hover: #9ec8ee;
 }
 
 *,
@@ -986,7 +986,13 @@ html[data-theme="dark"] .article-cover img {
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: var(--raised);
+  background: var(--surface);
+}
+
+.article-cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .article-cover img {

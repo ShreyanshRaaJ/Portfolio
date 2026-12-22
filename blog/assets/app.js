@@ -13,16 +13,15 @@
   const path = window.location.pathname.replace(/\/+$/, '') || '/blog';
   const pagePath = path === '/blog' ? '/blog/' : path + '/';
   const activeFor = href => pagePath === href || (href === '/blog/categories/' && pagePath.startsWith('/blog/category/')) || (href === '/blog/companies/' && pagePath.startsWith('/blog/companies/')) ? ' aria-current="page"' : '';
-  const THEME_KEY = 'site-theme';
-  const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const THEME_KEY = 'pharma-theme';
   function getStoredTheme() { try { const v = localStorage.getItem(THEME_KEY); return v === 'dark' || v === 'light' ? v : null; } catch { return null; } }
-  function resolveTheme() { return getStoredTheme() || (themeMedia && themeMedia.matches ? 'dark' : 'light'); }
+  function resolveTheme() { return getStoredTheme() || 'light'; }
   function applyTheme(theme, instant = false) {
     const isDark = theme === 'dark';
     if (instant) document.documentElement.classList.add('theme-switching');
     document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isDark ? '#111613' : '#f4f1e8');
+    if (meta) meta.setAttribute('content', isDark ? '#11151a' : '#f6f2ea');
     document.querySelectorAll('.theme-toggle').forEach(btn => {
       btn.setAttribute('aria-pressed', String(isDark));
       btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
@@ -34,6 +33,19 @@
     }
   }
   applyTheme(resolveTheme());
+
+  function renderArticleCover(article, catTitle) {
+    const code = (article.type || 'Research').toUpperCase();
+    const motifMap = {
+      'value-chain': '<g stroke="currentColor" stroke-width="1.2" opacity="0.65"><rect x="44" y="106" width="54" height="36" rx="3"/><rect x="120" y="92" width="54" height="50" rx="3"/><rect x="196" y="76" width="54" height="66" rx="3" fill="var(--green-soft)" stroke="var(--green)"/><rect x="272" y="60" width="60" height="82" rx="3"/><path d="M98 124h20M174 118h20M250 108h20" stroke="var(--green)"/></g>',
+      'patent-lifecycle': '<g fill="none" stroke-width="1.6"><line x1="44" y1="146" x2="340" y2="146" stroke="currentColor" opacity="0.35"/><path d="M48 144 C 96 150, 134 146, 160 132 C 194 108, 220 56, 252 54 C 272 54, 286 112, 336 128" stroke="var(--green)" stroke-width="2.2"/><circle cx="252" cy="54" r="4.5" fill="var(--green)"/><line x1="252" y1="42" x2="252" y2="146" stroke="var(--clay)" stroke-dasharray="3 3" stroke-width="1.1"/></g>',
+      'business-models': '<g stroke="currentColor" stroke-width="1.1" fill="none"><circle cx="148" cy="108" r="48" opacity="0.5"/><circle cx="204" cy="108" r="48" stroke="var(--green)" stroke-width="1.5"/><circle cx="260" cy="108" r="48" opacity="0.5"/><circle cx="204" cy="108" r="5" fill="var(--clay)" stroke="none"/></g>',
+      'financial-flow': '<g stroke="currentColor" stroke-width="1.1"><rect x="52" y="114" width="38" height="34" fill="var(--green-soft)" stroke="var(--green)"/><rect x="110" y="94" width="38" height="54" fill="var(--green-soft)" stroke="var(--green)"/><rect x="168" y="74" width="38" height="74" fill="var(--green-soft)" stroke="var(--green)"/><rect x="226" y="88" width="38" height="60" fill="none"/><rect x="284" y="64" width="38" height="84" fill="var(--green)" stroke="var(--green)"/><line x1="44" y1="148" x2="336" y2="148" opacity="0.4"/></g>',
+      'regulatory-ladder': '<g stroke="currentColor" stroke-width="1.2" fill="none"><polygon points="190,46 310,98 190,150 70,98" opacity="0.4"/><polygon points="190,62 276,98 190,134 104,98" stroke="var(--green)" stroke-width="1.5"/><circle cx="190" cy="98" r="14" fill="var(--green-soft)" stroke="var(--green)"/><circle cx="190" cy="98" r="3.5" fill="var(--clay)" stroke="none"/></g>'
+    };
+    const motif = motifMap[article.diagram] || motifMap['business-models'];
+    return '<figure class="article-cover"><svg viewBox="0 0 384 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Editorial cover plate for ' + e(article.title) + '"><rect width="384" height="240" fill="var(--surface)"/><g stroke="var(--line)" stroke-width="0.75" opacity="0.55"><line x1="0" y1="40" x2="384" y2="40"/><line x1="0" y1="196" x2="384" y2="196"/><line x1="36" y1="0" x2="36" y2="240"/><line x1="348" y1="0" x2="348" y2="240"/></g><text x="44" y="26" fill="var(--green)" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="1.2">PHARMA INSIDER · ' + e(code) + '</text><g color="var(--ink)">' + motif + '</g><text x="44" y="220" fill="var(--muted)" font-family="Newsreader, Georgia, serif" font-size="13">' + e(catTitle) + '</text><text x="340" y="220" text-anchor="end" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="10">' + e(article.readTime || '7 min read') + '</text></svg></figure>';
+  }
 
   function hairlineEditorialFigure() {
     return '<div class="hairline-stage" data-hairline aria-hidden="true"><svg class="hairline-svg" viewBox="0 0 220 160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g class="hairline-layer" data-depth="1" opacity="0.34"><polygon points="110,126 196,86 110,46 24,86" stroke-width="1"/><line x1="67" y1="66" x2="153" y2="106" stroke-width="0.75" stroke-dasharray="3 4"/><line x1="153" y1="66" x2="67" y2="106" stroke-width="0.75" stroke-dasharray="3 4"/></g><g class="hairline-layer" data-depth="2" opacity="0.65"><polygon points="110,104 184,70 110,36 36,70" stroke-width="1.15"/><polyline points="36,70 36,78 110,112 184,78 184,70" stroke-width="1"/><line x1="78" y1="62" x2="132" y2="87" stroke-width="0.9"/><line x1="90" y1="54" x2="144" y2="79" stroke-width="0.9"/></g><g class="hairline-layer" data-depth="3"><polygon points="110,80 172,51 110,22 48,51" stroke-width="1.4"/><polyline points="48,51 48,58 110,87 172,58 172,51" stroke-width="1.2"/><circle cx="110" cy="51" r="4.5" stroke-width="1.4"/><circle cx="88" cy="45" r="2.2" fill="currentColor" stroke="none"/><circle cx="132" cy="57" r="2.2" fill="currentColor" stroke="none"/><line x1="90" y1="45.6" x2="105.6" y2="49.8" stroke-width="1.1"/><line x1="114.4" y1="52.2" x2="130" y2="56.4" stroke-width="1.1"/></g></svg></div>';
@@ -166,7 +178,7 @@
 
     return '<div id="reading-progress" class="reading-progress" role="progressbar" aria-label="Article reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>' +
       breadcrumb([{label:'Home',href:'/blog/'},{label:'Articles',href:'/blog/articles/'},{label:article.title}]) +
-      '<header class="profile-hero article-hero"><div class="article-hero-copy"><span class="tag">' + e(primaryCat ? primaryCat.title : 'Research') + '</span><h1>' + e(article.title) + '</h1><p>' + e(article.subtitle) + '</p><div class="article-byline"><span>By <strong>' + e(authorName) + '</strong></span><span aria-hidden="true">·</span><span>' + e(article.type || 'Industry Analysis') + '</span><span aria-hidden="true">·</span><span>' + e(article.readTime || '7 min read') + '</span></div></div><figure class="article-cover"><img src="/blog/assets/hero-pharma.png" alt="An unlabelled medicine vial and blister strip beside an open ledger on a research desk" width="198" height="112" loading="eager"><figcaption><span>PHARMA INSIDER</span><span>' + e(article.type || 'Research') + '</span></figcaption></figure></header>' +
+      '<header class="profile-hero article-hero"><div class="article-hero-copy"><span class="tag">' + e(primaryCat ? primaryCat.title : 'Research') + '</span><h1>' + e(article.title) + '</h1><p>' + e(article.subtitle) + '</p><div class="article-byline"><span>By <strong>' + e(authorName) + '</strong></span><span aria-hidden="true">·</span><span>' + e(article.type || 'Industry Analysis') + '</span><span aria-hidden="true">·</span><span>' + e(article.readTime || '7 min read') + '</span></div></div>' + renderArticleCover(article, primaryCat ? primaryCat.title : 'Research') + '</header>' +
       '<div class="article-layout"><article class="article-content">' +
       '<p class="article-lede">' + e(article.intro || article.summary) + '</p>' +
       diagramHtml +
@@ -205,9 +217,6 @@
       try { localStorage.setItem(THEME_KEY, next); } catch {}
       applyTheme(next, true);
     }));
-    if (themeMedia && themeMedia.addEventListener) {
-      themeMedia.addEventListener('change', event => { if (!getStoredTheme()) applyTheme(event.matches ? 'dark' : 'light', true); });
-    }
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
       document.querySelectorAll('[data-hairline]').forEach(stage => {
