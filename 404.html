@@ -11,7 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>(function(){try{var t=localStorage.getItem('site-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#111613':'#f4f1e8');}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/assets/portfolio.css?v=2">
+  <link rel="stylesheet" href="/assets/portfolio.css?v=3">
+  <script defer src="/assets/portfolio.js?v=2"></script>
 </head>
 <body>
   <div class="shell">
@@ -19,26 +20,42 @@
       <div class="width header-inner">
         <a href="/" class="brand" aria-label="Shreyansh Raj — Home">
           <span class="brand-mark" aria-hidden="true">SR</span>
-          <span class="brand-copy">
-            <span class="brand-name">Shreyansh Raj</span>
-            <span class="brand-sub">Aspiring Security Engineer</span>
-          </span>
+          <span class="brand-name">Shreyansh Raj</span>
         </a>
         <nav class="nav" aria-label="Primary navigation">
           <a href="/">Home</a>
+          <a href="/#about">About</a>
+          <a href="/#skills">Skills</a>
           <a href="/#projects">Projects</a>
           <a class="nav-blog" href="/blog/">Blog <span aria-hidden="true">↗</span></a>
           <a href="/#contact">Contact</a>
         </nav>
+        <div class="header-controls">
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button id="menu-button" class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i><i></i></button>
+        </div>
       </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <a href="/">Home</a>
+        <a href="/#about">About</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#projects">Projects</a>
+        <a href="/blog/">Blog · PHARMA INSIDER ↗</a>
+        <a href="/#contact">Contact</a>
+      </nav>
     </header>
-    <main class="width" style="padding-block: 96px;">
-      <span class="eyebrow">404 · Not Found</span>
-      <h1 class="hero-name" style="font-size: clamp(40px, 5vw, 60px);">That page does not exist.</h1>
-      <p class="hero-summary">The requested path could not be found on <code>shreyanshraj.work</code>. You can return to the engineering portfolio or visit the PHARMA INSIDER publication.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/">Portfolio Home <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-secondary" href="/blog/">PHARMA INSIDER (/blog/) <span class="arrow" aria-hidden="true">↗</span></a>
+    <main class="width hero">
+      <div class="hero-inner">
+        <span class="kicker">404 · Not Found</span>
+        <h1 class="hero-name" style="font-size: clamp(40px, 5vw, 56px);">That page does not exist.</h1>
+        <p class="hero-summary">The requested path could not be found on <code>shreyanshraj.work</code>. Return to the engineering portfolio or explore PHARMA INSIDER.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/">Portfolio Home <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="/blog/">PHARMA INSIDER (/blog/) <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </main>
   </div>

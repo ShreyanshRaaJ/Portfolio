@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://shreyanshraj.work/</loc></url>
+  <url><loc>https://shreyanshraj.work/projects/netscope/</loc></url>
+  <url><loc>https://shreyanshraj.work/projects/portfolio-platform/</loc></url>
+  <url><loc>https://shreyanshraj.work/projects/kukkdu-ku/</loc></url>
+  <url><loc>https://shreyanshraj.work/projects/web-development-lab/</loc></url>
   <url><loc>https://shreyanshraj.work/blog/</loc></url>
   <url><loc>https://shreyanshraj.work/blog/articles/</loc></url>
   <url><loc>https://shreyanshraj.work/blog/categories/</loc></url>

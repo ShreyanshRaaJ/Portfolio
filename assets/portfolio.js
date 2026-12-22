@@ -70,23 +70,11 @@
       }
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 820) closeMenu();
+      if (window.innerWidth > 800) closeMenu();
     });
   }
 
-  // Expandable project architecture drawers
-  document.querySelectorAll('.details-button').forEach(button => {
-    button.addEventListener('click', () => {
-      const panelId = button.getAttribute('aria-controls');
-      const panel = panelId ? document.getElementById(panelId) : null;
-      if (!panel) return;
-      const opening = panel.hidden;
-      panel.hidden = !opening;
-      button.setAttribute('aria-expanded', String(opening));
-    });
-  });
-
-  // Active nav section tracking
+  // Active nav section tracking on homepage
   const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
   const observedSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window && observedSections.length) {
@@ -123,25 +111,6 @@
     backToTop.addEventListener('click', () => {
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
-    });
-  }
-
-  // Hairline pointer-reactive isometric figures
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('[data-hairline]').forEach(stage => {
-      const container = stage.closest('figure, .lab-card, article, section') || stage;
-      container.addEventListener('pointermove', event => {
-        const rect = container.getBoundingClientRect();
-        const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2));
-        const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2));
-        stage.style.setProperty('--hx', nx.toFixed(3));
-        stage.style.setProperty('--hy', ny.toFixed(3));
-      });
-      container.addEventListener('pointerleave', () => {
-        stage.style.setProperty('--hx', '0');
-        stage.style.setProperty('--hy', '0');
-      });
     });
   }
 })();
